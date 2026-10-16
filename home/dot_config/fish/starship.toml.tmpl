@@ -288,7 +288,7 @@ p=$PWD
 root=$(git rev-parse --show-toplevel 2>/dev/null)
 [ "$root" = "$HOME" ] && root=
 case "$p/" in
-  "$HOME/go/src/github.com/DataDog/"*) lead='\U000F0A43'; rest=${p#"$HOME/go/src/github.com/DataDog"} ;;
+  "$HOME/go/src/github.com/DataDog/"*) lead='\U000F0A43 '; rest=${p#"$HOME/go/src/github.com/DataDog"} ;;
   "$HOME/"*)                           lead='~';           rest=${p#"$HOME"} ;;
   *)                                   lead='';            rest=$p ;;
 esac
@@ -322,7 +322,8 @@ for ((i = 0; i < n; i++)); do
   fi
   out=$out/$s
 done
-printf '%s' "${out:-/}"
+out=${out:-/}
+printf '%s' "${out% }"
 """
 format = "[ $output](bg:c_dir fg:crust)"
 shell = ['bash', '--noprofile', '--norc']
