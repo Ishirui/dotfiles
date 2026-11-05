@@ -14,6 +14,7 @@ abbr -a oc "opencode"
 abbr -a oca "opencode --auto"
 abbr -a occ "opencode --continue"
 abbr -a ocac "opencode --auto --continue"
+abbr -a ocreset "opencode auth logout anthropic && opencode auth login anthropic --method datadog-ai-gateway"
 
 # Only do this alias if zeditor exists and is defined (ex: not on macOS)
 if type -q zeditor; and not type -q zed
