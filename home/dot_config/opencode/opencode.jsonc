@@ -31,4 +31,12 @@
     "superpowers@git+https://github.com/obra/superpowers.git",
     // Take some stuff from https://github.com/smartfrog/opencode-froggy/ but without using it wholesale
   ],
+  "mcp": {
+    "servers": {
+      "atlassian": {
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v1/mcp"
+      }
+    }
+  }
 }
