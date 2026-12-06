@@ -109,6 +109,39 @@ Vertex = [
     "machines/vertex",
 ]
 
+# A throwaway Ansible-provisioned VM (Incus, cloud, anywhere) wanting the full
+# desktop-user experience — add it to the `dev-vm` inventory group alongside
+# this row. Deliberately excludes `workstation`, `backups` and `sync` (all
+# physical-only per their own group comments) and any `machines/*` hardware
+# row. `kde` is included since the `workstation` Ansible role's Vicinae task
+# assumes a desktop session; drop it for a headless dev VM and fall back to
+# the plain `vm`/`gui-vm` rows instead.
+dev-vm = [
+    "shell",
+    "files",
+    "data",
+    "monitoring",
+    "network",
+    "credentials",
+    "editors-cli",
+    "dev-tools",
+    "languages",
+    "containers",
+    "container-tools",
+    "transfers",
+    "editors-gui",
+    "dev-tools-gui",
+    "browsers",
+    "virtualization",
+    "comms",
+    "notes",
+    "office",
+    "media-playback",
+    "media-creation",
+    "desktop",
+    "kde",
+]
+
 # Work laptop. The company image owns browsers, containers and networking, so
 # this row stays to the terminal toolkit plus the editors actually used daily.
 # No `brew` sections exist in the group files yet, so this currently resolves
