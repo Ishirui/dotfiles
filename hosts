@@ -4,11 +4,19 @@ Cuboid.veyrenc.com
 [laptop]
 Vertex
 
-# The physical machines: base + workstation apply to these. VM hosts are not
-# inventoried (provisioned ad hoc with `metapac --hostname vm sync`).
+# The physical machines: base + physical + workstation apply to these.
 [workstation]
 Cuboid.veyrenc.com
 Vertex
+
+# Throwaway Ansible-provisioned VMs (Incus, cloud, anywhere) wanting the full
+# desktop-user experience: base + workstation, but not physical's btrfs/
+# syncthing. Empty by default — add entries ad hoc when spinning one up, e.g.
+# via an extra -i inventory file; set the host's OS hostname to `dev-vm` to
+# match the metapac row with the matching package set. A VM that just wants
+# bare packages with no Ansible role at all still uses
+# `metapac --hostname vm sync` directly, unchanged.
+[dev_vm]
 
 [mac]
 localhost ansible_connection=local

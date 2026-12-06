@@ -15,15 +15,24 @@
       become: yes
 
 # Base layer (bootstrap + metapac/chezmoi wiring) for every non-macOS host.
-# VM hosts stop here; the physical machines continue into workstation.
+# Throwaway `vm`/`gui-vm` metapac rows stop here; everything else continues on.
 - hosts: all
   tags: base
   roles:
     - role: base
       when: ansible_facts['os_family'] != "Darwin"
 
-# The physical machines: filesystem scheme, syncthing, user configs, services.
+# Physical-machine-only layer: btrfs subvolumes/snapshots/backups, syncthing.
+# Runs before `workstation` so its subvolume mountpoints exist beforehand.
 - hosts: workstation
+  tags: physical
+  roles:
+    - role: physical
+
+# The full desktop-user experience: directory scheme, chezmoi, desktop
+# services. Shared by the physical machines and throwaway dev VMs alike —
+# add a host to the `dev-vm` inventory group to provision one.
+- hosts: workstation:dev_vm
   tags: workstation
   roles:
     - role: workstation

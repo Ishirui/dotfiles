@@ -1,0 +1,10 @@
+# The disk-bound layer: btrfs subvolumes/snapshots/backups and Syncthing.
+# Split out from `workstation` because none of it makes sense on a throwaway
+# VM — there's no real btrfs pool to carve up, and syncing a disposable box's
+# files is rarely wanted. Applies only to the physical machines (the
+# `workstation` inventory group); runs before the `workstation` role so its
+# subvolume mountpoints exist before that role writes into them.
+#
+# Shared site-wide vars (username, paths, subvolume map) live in group_vars/all/.
+- include_tasks: 01-btrfs.yml
+- include_tasks: 02-syncthing.yml
