@@ -1,6 +1,6 @@
 - name: System | Filesystem | Remove extra directories in ~
   file:
-    path: "/home/{{ ansible_user }}/{{ item }}"
+    path: "/home/{{ username }}/{{ item }}"
     state: absent
   loop:
     - "Music"
@@ -11,7 +11,7 @@
 
 - name: System | Filesystem | Create Media folder and subfolders
   file:
-    path: "/home/{{ ansible_user }}/Media/{{ item }}"
+    path: "/home/{{ username }}/Media/{{ item }}"
     state: directory
     mode: "0755"
   loop:
