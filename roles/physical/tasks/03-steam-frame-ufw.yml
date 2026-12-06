@@ -1,0 +1,13 @@
+- name: System | Firewall | Allow Steam Frame streaming
+  become: yes
+  community.general.ufw:
+    rule: allow
+    direction: in
+    from_ip: 10.35.78.1
+    port: "{{ item.port }}"
+    proto: "{{ item.proto }}"
+    comment: Steam Frame streaming
+  loop:
+    - { port: "10400:10401", proto: udp }
+    - { port: "27031:27036", proto: udp }
+    - { port: "27036:27037", proto: tcp }
