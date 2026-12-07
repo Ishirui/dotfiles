@@ -11,3 +11,4 @@
 # exists. The package set itself is declared in home/dot_config/metapac/groups/.
 - include_tasks: 00-bootstrap.yml
 - include_tasks: 01-packages.yml
+- include_tasks: 02-ssh.yml
