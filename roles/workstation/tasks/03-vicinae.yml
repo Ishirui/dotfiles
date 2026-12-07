@@ -1,11 +1,3 @@
-- name: KDE | Enable Bluetooth support
-  tags: software,customization,KDE
-  become: true
-  ansible.builtin.systemd_service:
-    name: bluetooth.service
-    enabled: true
-    state: started
-
 - name: KDE | Enable and start Vicinae
   tags: software,customization,KDE
   become: false

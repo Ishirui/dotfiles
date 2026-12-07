@@ -1,5 +1,5 @@
 # The generic desktop-user layer: directory scheme, the full chezmoi config
-# deploy, and desktop services (Vicinae, bluetooth). Everything here is
+# deploy, and desktop services (Vicinae). Everything here is
 # equally valid on a physical machine or a throwaway dev VM — it's the
 # `physical` role that owns the things a VM genuinely can't have (btrfs
 # subvolumes, Syncthing). Applies to the `workstation` group (physical

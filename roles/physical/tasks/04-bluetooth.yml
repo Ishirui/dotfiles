@@ -1,0 +1,7 @@
+- name: System | Enable Bluetooth support
+  tags: software,customization
+  become: true
+  ansible.builtin.systemd_service:
+    name: bluetooth.service
+    enabled: true
+    state: started

@@ -9,3 +9,4 @@
 - include_tasks: 01-btrfs.yml
 - include_tasks: 02-syncthing.yml
 - include_tasks: 03-steam-frame-ufw.yml
+- include_tasks: 04-bluetooth.yml
