@@ -24,7 +24,21 @@
     mode: "0644"
     validate: "visudo -cf %s"
 
-# paru itself ships with CachyOS; on plain Arch it has to be built by hand once.
+# paru ships with CachyOS desktop installs but not with plain Arch or cloud images.
+- name: Bootstrap | Arch | Check whether paru is installed
+  tags: software,core,bootstrap
+  ansible.builtin.stat:
+    path: /usr/bin/paru
+  register: paru_binary
+
+- name: Bootstrap | Arch | Install paru-bin with makepkg
+  tags: software,core,bootstrap
+  become: no
+  kewlfft.aur.aur:
+    use: makepkg
+    name: paru-bin
+  when: not paru_binary.stat.exists
+
 - name: Bootstrap | Arch | Install metapac
   tags: software,core,bootstrap
   become: no
