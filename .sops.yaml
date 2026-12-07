@@ -1,0 +1,6 @@
+# The master key lives only in Vaultwarden (read through scripts/sops-master-key);
+# each device identity's private key is in secrets/devices/<device>.age.
+keys:
+  - &master age1j0lznv3lk06v9jp6q5sj8gjhqe32e0a6u2e4fzun2xjtyceqrpwsd2524q
+
+creation_rules: []

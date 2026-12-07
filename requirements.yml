@@ -7,3 +7,5 @@ collections:
   - name: community.general
   # mount module, used by the workstation btrfs subvolume setup.
   - name: ansible.posix
+  # Vars plugin that decrypts *.sops.yaml files in group_vars and host_vars.
+  - name: community.sops
