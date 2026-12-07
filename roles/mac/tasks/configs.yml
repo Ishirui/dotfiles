@@ -8,6 +8,12 @@
   community.general.homebrew:
     name: chezmoi
 
+- name: Create chezmoi's config directory
+  ansible.builtin.file:
+    path: "{{ dotconfig_path }}/chezmoi"
+    state: directory
+    mode: "0755"
+
 - name: Point chezmoi at this repo's home/ source directory
   ansible.builtin.copy:
     content: |
