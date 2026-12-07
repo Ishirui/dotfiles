@@ -71,6 +71,20 @@ Ansible writes a chezmoi config pointing at this repo's `home/` directory, so al
 - KDE INI files (`kwinrc`, `kdeglobals`, ...) are merged, not whole-managed: `chezmoi status` only flags the declared settings, and changes made in Plasma's settings apps are captured back with `chezmoi_modify_manager --add <file>`.
 - Render the starship config for this host: `chezmoi cat ~/.config/fish/starship.toml`
 
+## Secrets (sops + age)
+
+Secrets are committed sops-encrypted and decrypted during the playbook run by the `community.sops` vars plugin. The repo is public, so nothing is committed in plaintext.
+
+- The master age key lives only in Vaultwarden (item `dotfiles sops master key`), read through `rbw` by `scripts/sops-master-key.sh`. It is never written to disk.
+- Each device identity (`vertex`, `dev-vm`, ...) has its own age key, committed as `secrets/devices/<device>.age` and encrypted to the master. A device stores only its own key, in `~/.config/sops/age/keys.txt`, so a reset device gets its identity back.
+- `host_vars/<host>/secrets.sops.yaml` is encrypted to the master plus that device, `group_vars/<group>/secrets.sops.yaml` to the master plus every device in the group. The recipients are mapped in `.sops.yaml`. sops leaves YAML keys readable, so revealing names (SSIDs, hostnames) go in values.
+
+Workflows:
+- New device identity: `scripts/new-device-identity.sh <device>`, add the printed key and a creation rule to `.sops.yaml`, then `sops updatekeys` the files it should read.
+- Install a device key on a trusted machine, before its first playbook run (`sops` must already be installed): `scripts/device-key.sh <device> | install -Dm600 /dev/stdin ~/.config/sops/age/keys.txt`.
+- Dev VMs never see the master: decrypt the key on a trusted machine and push it in, e.g. `scripts/device-key.sh dev-vm | incus exec <vm> -- install -Dm600 -o ishirui -g ishirui /dev/stdin /home/ishirui/.config/sops/age/keys.txt`.
+- Edit secrets: `direnv allow` once, `rbw unlock`, then `sops edit <file>`. The repo's `.envrc` lets sops use the master only while `rbw` is unlocked, so playbook runs never prompt for it.
+
 # TODO
 
 fix: obsidian theme not applying properly inside blockquotes while in preview edits mode. Works fine in Reading mode
