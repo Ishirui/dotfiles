@@ -44,6 +44,8 @@
   become: no
   kewlfft.aur.aur:
     use: paru
+    # Drop the `rust` makedep afterwards: it conflicts with `rustup` from the group files.
+    extra_args: --removemake
     name:
       - metapac
       - chezmoi_modify_manager
