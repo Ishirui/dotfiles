@@ -10,7 +10,6 @@ arch = { packages = [
     "plasmazones-bin",                          # Tiling
     "klassy-bin",                               # Window decorations
     "kwin-effects-glass-git",
-    "plasma6-applets-thermal-monitor",
     "plasma6-wallpapers-blurredwallpaper-git",
     "wallpaper-engine-kde-plugin-git",
     "plasma6-applets-eventcalendar",
