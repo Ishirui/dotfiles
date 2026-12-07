@@ -28,4 +28,10 @@
 .local/bin
 .local/share/applications
 .local/share/konsole
+.config/rbw
+{{ end -}}
+
+{{- /* macOS-only targets. */ -}}
+{{ if ne .chezmoi.os "darwin" }}
+Library
 {{ end -}}
