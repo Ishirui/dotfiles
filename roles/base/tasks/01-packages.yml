@@ -6,6 +6,13 @@
 # applied at the end of the run (05-chezmoi.yml), because much of it configures
 # applications these packages provide.
 
+- name: Packages | Create chezmoi's config directory
+  tags: chezmoi,packages
+  ansible.builtin.file:
+    path: "{{ dotconfig_path }}/chezmoi"
+    state: directory
+    mode: "0755"
+
 - name: Packages | Point chezmoi at this repo's home/ source directory
   tags: chezmoi,packages
   ansible.builtin.copy:
