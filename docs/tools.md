@@ -10,8 +10,8 @@ Each section below is one metapac group, declared in
 both the category a package sits in and the capability a machine opts into.
 Which machine takes which group is in `home/dot_config/metapac/config.toml.tmpl`.
 
-A `-gui` suffix marks a group that needs a display, so the generic `vm` row is
-exactly the set of groups without one.
+A `-gui` suffix marks a group that needs a display, so the generic `dev-vm` row
+is exactly the set of groups without one.
 
 Dolphin and Konsole come with the CachyOS desktop baseline (KDE defaults) rather
 than being declared, and the entries marked "via CachyOS metapackage" are pulled
@@ -30,7 +30,7 @@ an explicit declaration in a group file.
 
 # Headless-safe groups
 
-These need no display, and make up the `vm` row.
+These need no display, and make up the `dev-vm` row.
 
 ## shell
 
@@ -299,7 +299,7 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 
 ## workstation
 
-Not in the `vm` rows: packages every physical machine wants, mirroring the
+Not in the VM rows: packages every physical machine wants, mirroring the
 workstation Ansible role.
 
 | Tool | Purpose |

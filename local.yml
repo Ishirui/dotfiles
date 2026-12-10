@@ -14,8 +14,8 @@
       when: ansible_facts['os_family'] != "Darwin"
       become: yes
 
-# Base layer (bootstrap + metapac/chezmoi wiring) for every non-macOS host.
-# Throwaway `vm`/`gui-vm` metapac rows stop here; everything else continues on.
+# Base layer (bootstrap, packages, SSH key, user configs) for every non-macOS
+# host. Headless `dev_vm` hosts stop here; everything else continues on.
 - hosts: all
   tags: base
   roles:
@@ -29,10 +29,9 @@
   roles:
     - role: physical
 
-# The full desktop-user experience: directory scheme, chezmoi, desktop
-# services. Shared by the physical machines and throwaway dev VMs alike —
-# add a host to the `dev-vm` inventory group to provision one.
-- hosts: workstation:dev_vm
+# The full desktop-user experience: directory scheme, desktop services. Shared
+# by the physical machines and remote workstation VMs (the `gui_vm` group).
+- hosts: workstation:gui_vm
   tags: workstation
   roles:
     - role: workstation

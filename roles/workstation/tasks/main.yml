@@ -3,7 +3,7 @@
 # equally valid on a physical machine or a throwaway dev VM — it's the
 # `physical` role that owns the things a VM genuinely can't have (btrfs
 # subvolumes, Syncthing). Applies to the `workstation` group (physical
-# machines) and the `dev-vm` group (ad hoc Ansible-provisioned VMs).
+# machines) and the `gui_vm` group (remote workstation VMs).
 #
 # Everything in here is already distro-agnostic: the mount/systemd/chezmoi
 # tooling is cross-distro, and the packages arrive through metapac's

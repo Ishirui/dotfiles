@@ -31,14 +31,10 @@ enabled_backends = {{ $backends | toJson }}
 # undeclared hostname is a hard error, which is deliberate — a new machine gets
 # a row here rather than silently installing someone else's package set.
 #
-# `vm` and `gui-vm` are generic rows for throwaway machines (AWS, Proxmox).
-# They are OS-agnostic on purpose, which is why the backend above is derived
-# from the OS instead of keyed to the row via `hostname_enabled_backends`.
-# Provision one with `metapac --hostname vm sync`; give it its own row if it
-# turns out to be permanent.
-#
-# A `-gui` suffix marks a group that needs a display, so `vm` is exactly the
-# set of groups without one.
+# `dev-vm` and `gui-vm` are generic rows for throwaway machines (Incus, AWS,
+# anywhere). They are OS-agnostic on purpose, which is why the backend above is
+# derived from the OS instead of keyed to the row via `hostname_enabled_backends`.
+# Give a machine its own row if it turns out to be permanent.
 hostname_groups_enabled = true
 
 [arch]
@@ -109,14 +105,44 @@ Vertex = [
     "machines/vertex",
 ]
 
-# A throwaway Ansible-provisioned VM (Incus, cloud, anywhere) wanting the full
-# desktop-user experience — add it to the `dev-vm` inventory group alongside
-# this row. Deliberately excludes `workstation`, `backups` and `sync` (all
-# physical-only per their own group comments) and any `machines/*` hardware
-# row. `kde` is included since the `workstation` Ansible role's Vicinae task
-# assumes a desktop session; drop it for a headless dev VM and fall back to
-# the plain `vm`/`gui-vm` rows instead.
+# Work laptop: the usual CLI tools plus the editors, nothing more. The company
+# image owns everything else. No `brew` sections exist in the group files yet,
+# so this currently resolves but installs nothing.
+COMP-DL7Q42TMVM = [
+    "shell",
+    "files",
+    "data",
+    "monitoring",
+    "credentials",
+    "editors-cli",
+    "dev-tools",
+    "languages",
+    "transfers",
+    "editors-gui",
+    "dev-tools-gui",
+]
+
+# A headless dev box (a cloud instance, an Incus VM): the CLI toolkit only. Add
+# it to the `dev_vm` inventory group to provision it with the playbook.
 dev-vm = [
+    "shell",
+    "files",
+    "data",
+    "monitoring",
+    "network",
+    "credentials",
+    "editors-cli",
+    "dev-tools",
+    "languages",
+    "containers",
+    "container-tools",
+    "transfers",
+]
+
+# A remote workstation: everything except the physical-only groups and the
+# hardware rows. Add it to the `gui_vm` inventory group to provision it with
+# the playbook, which also runs the `workstation` role.
+gui-vm = [
     "shell",
     "files",
     "data",
@@ -140,56 +166,4 @@ dev-vm = [
     "media-creation",
     "desktop",
     "kde",
-]
-
-# Work laptop. The company image owns browsers, containers and networking, so
-# this row stays to the terminal toolkit plus the editors actually used daily.
-# No `brew` sections exist in the group files yet, so this currently resolves
-# but installs nothing.
-COMP-DL7Q42TMVM = [
-    "shell",
-    "files",
-    "data",
-    "monitoring",
-    "credentials",
-    "editors-cli",
-    "dev-tools",
-    "languages",
-    "container-tools",
-    "transfers",
-    "editors-gui",
-    "dev-tools-gui",
-]
-
-vm = [
-    "shell",
-    "files",
-    "data",
-    "monitoring",
-    "network",
-    "credentials",
-    "editors-cli",
-    "dev-tools",
-    "languages",
-    "containers",
-    "container-tools",
-    "transfers",
-]
-
-gui-vm = [
-    "shell",
-    "files",
-    "data",
-    "monitoring",
-    "network",
-    "credentials",
-    "editors-cli",
-    "dev-tools",
-    "languages",
-    "containers",
-    "container-tools",
-    "transfers",
-    "editors-gui",
-    "dev-tools-gui",
-    "browsers",
 ]

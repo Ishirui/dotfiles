@@ -6,7 +6,7 @@ This includes standard things like shell configs, editor configs etc. but also m
 This repo is also a valid Ansible configuration for easily setting up my new machines as I like them :)
 
 There are three layers to the setup:
-- **Ansible** (roles + `local.yml`) does system-level setup and bootstraps the other two. The roles are layered: `base` (distro-agnostic bootstrap, metapac wiring, the device's SSH key and the full chezmoi apply, all a throwaway `vm`/`gui-vm` box needs) → `physical` (the physical machines only: btrfs subvolumes, snapper/btrbk, syncthing, bluetooth — nothing a VM can meaningfully have) → `workstation` (the full desktop-user experience: directory scheme, Vicinae — shared by the physical machines and throwaway `dev-vm` Ansible boxes alike) → the per-machine `desktop`/`laptop` roles (Cuboid's fan control and display layout; Vertex's fingerprint PAM, TLP, LLL and display layout).
+- **Ansible** (roles + `local.yml`) does system-level setup and bootstraps the other two. The roles are layered: `base` (distro-agnostic bootstrap, metapac wiring, the device's SSH key and the full chezmoi apply, all a headless `dev-vm` box needs) → `physical` (the physical machines only: btrfs subvolumes, snapper/btrbk, syncthing, bluetooth — nothing a VM can meaningfully have) → `workstation` (the full desktop-user experience: directory scheme, Vicinae — shared by the physical machines and `gui-vm` remote workstations alike) → the per-machine `desktop`/`laptop` roles (Cuboid's fan control and display layout; Vertex's fingerprint PAM, TLP, LLL and display layout).
 - **metapac** (group files in `home/dot_config/metapac/`) owns the package set: what is installed, and which machines get it.
 - **chezmoi** (source state in `home/`) owns the day-to-day user configs: fish + starship, zed, obsidian, opencode, Konsole/Yakuake, the XDG user dirs and all of the KDE configs. It also deploys metapac's own group files.
 
@@ -30,7 +30,7 @@ The full application catalogue and day-to-day usage examples (`pack`/`unpack`, `
 Hopefully this inspires you in creating your own stuff !
 
 ## Directories
-- `roles`: Ansible roles for setting up new machines, layered as described above — `base` (distro-agnostic core), `physical` (btrfs/syncthing, physical machines only), `workstation` (the desktop-user experience, physical machines + throwaway `dev-vm` boxes), `desktop`/`laptop` (per-machine hardware), plus the barebones `mac` role. Shared site vars (username, paths, the subvolume map) live in `group_vars/all/`. Also contains some support files that I don´t consider to be "configs" but are still part of the setup, like machine-specific display layouts, desktop files etc.
+- `roles`: Ansible roles for setting up new machines, layered as described above — `base` (distro-agnostic core), `physical` (btrfs/syncthing, physical machines only), `workstation` (the desktop-user experience, physical machines + `gui-vm` remote workstations), `desktop`/`laptop` (per-machine hardware), plus the barebones `mac` role. Shared site vars (username, paths, the subvolume map) live in `group_vars/all/`. Also contains some support files that I don´t consider to be "configs" but are still part of the setup, like machine-specific display layouts, desktop files etc.
 - `home/dot_config/metapac`: the package set — `groups/*.toml` declare packages by group, `config.toml.tmpl` maps machines to groups. Deployed by chezmoi like any other config.
 - `home`: chezmoi source state — the user configs it manages: fish (shell completions, functions, starship), zed, obsidian (per-vault `.obsidian/`: app settings, the custom `Catppunite Encore` theme and all plugin settings), opencode (config + shared `AGENTS.md`), Konsole/Yakuake, the XDG user dirs, and the KDE configs (keybinds, window rules, Klassy theming, launchers, plus `kwinrc`/`kdeglobals`/`kcminputrc`/`plasmarc` via `chezmoi_modify_manager`). The YAMIS icons and the Lavender Plasma theme are fetched from upstream as externals (`home/.chezmoiexternal.toml.tmpl`), host-specific values (starship themes per machine) come from `home/.chezmoidata.toml`, and `home/.chezmoiignore` keeps the Linux-only entries off macOS.
 - `scripts`: Various scripts that I use for util purposes.
@@ -47,16 +47,15 @@ A group doubles as a role: `gaming`, `dev-tools` and `browsers` are both the cat
 |---|---|
 | `Cuboid` | Desktop — every group, plus `workstation` and `machines/cuboid` for the fan-control hardware |
 | `Vertex` | Laptop — every group, plus `workstation` and `machines/vertex` for the Optimus/Legion/TLP/fingerprint stack |
-| `COMP-…` | Work Mac — the terminal toolkit and editors only |
-| `vm` | Any headless throwaway box (AWS, Proxmox) |
-| `gui-vm` | The same, plus browsers and the GUI editors |
-| `dev-vm` | A throwaway box getting the full Ansible `workstation` role too (chezmoi, KDE, Vicinae) — add the host to the `dev_vm` inventory group alongside this row; see `roles/workstation` |
+| `COMP-…` | Work Mac — the usual CLI tools and the editors only |
+| `dev-vm` | A headless dev box (cloud instance, Incus VM): the CLI toolkit — provisioned through the `dev_vm` inventory group (`base` role only) |
+| `gui-vm` | A remote workstation: everything except the physical-only groups and hardware rows — provisioned through the `gui_vm` inventory group (`base` + `workstation`) |
 
-A `-gui` suffix marks a group that needs a display, so `vm` is exactly the set of groups without one. `vm`, `gui-vm` and `dev-vm` are OS-agnostic: the backend (`arch`/`apt`/`dnf`/`brew`) is derived from the OS, so `metapac --hostname vm sync` provisions a new VM whatever distro it runs. Give a one-off row like this its own permanent name if it turns out to be used repeatedly — an undeclared hostname is a hard error rather than a guess.
+A `-gui` suffix marks a group that needs a display, so `dev-vm` is exactly the set of groups without one. `dev-vm` and `gui-vm` are OS-agnostic: the backend (`arch`/`apt`/`dnf`/`brew`) is derived from the OS, so `metapac --hostname dev-vm sync` provisions a new VM whatever distro it runs. Give a one-off row like this its own permanent name if it turns out to be used repeatedly — an undeclared hostname is a hard error rather than a guess.
 
 - Add or remove a package: edit the group file, then `chezmoi apply ~/.config/metapac && metapac sync`
 - See what is installed but not declared: `metapac unmanaged`
-- Install just one group set ad hoc: `metapac --hostname vm sync`
+- Install just one group set ad hoc: `metapac --hostname dev-vm sync`
 
 > *NOTE:* `metapac clean` (uninstall everything undeclared) is deliberately **not** run by the playbook. It is a system-wide sweep that also recursively removes orphans, which is risky next to CachyOS's metapackages. Packages that must be actively uninstalled are declared in `roles/base/vars/packages.yml` instead, since metapac has no "ensure absent".
 

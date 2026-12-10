@@ -9,14 +9,14 @@ Vertex
 Cuboid.veyrenc.com
 Vertex
 
-# Throwaway Ansible-provisioned VMs (Incus, cloud, anywhere) wanting the full
-# desktop-user experience: base + workstation, but not physical's btrfs/
-# syncthing. Empty by default — add entries ad hoc when spinning one up, e.g.
-# via an extra -i inventory file; set the host's OS hostname to `dev-vm` to
-# match the metapac row with the matching package set. A VM that just wants
-# bare packages with no Ansible role at all still uses
-# `metapac --hostname vm sync` directly, unchanged.
+# Throwaway VMs (Incus, cloud, anywhere). Empty by default: add entries ad hoc,
+# e.g. via an extra -i inventory file, and set the VM's OS hostname to the
+# matching metapac row (`dev-vm` or `gui-vm`).
+# Headless dev boxes: base only. Their secrets use the `dev-vm` device identity.
 [dev_vm]
+
+# Remote workstations: base + workstation, but not physical's btrfs/syncthing.
+[gui_vm]
 
 [mac]
 localhost ansible_connection=local
