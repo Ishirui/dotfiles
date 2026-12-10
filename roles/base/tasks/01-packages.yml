@@ -30,6 +30,18 @@
   register: metapac_config_apply
   changed_when: (metapac_config_apply.stdout | length) > 0
 
+# Removals are the one piece of package state metapac cannot express, so they
+# stay declared here. See roles/base/vars/packages.yml. The generic package
+# module keeps this distro-agnostic; the pacman-specific `remove_nosave` option
+# was dropped in the process (it only affected pacman's backup-file bookkeeping).
+# Runs before the sync, so a package replaced by a conflicting one can't block it.
+- name: Packages | Uninstall unwanted packages
+  tags: software,packages
+  become: yes
+  ansible.builtin.package:
+    name: "{{ removed_packages }}"
+    state: absent
+
 # metapac reads the row matching this machine's hostname and installs whatever
 # is missing. It never removes anything; `metapac unmanaged` and `metapac clean`
 # are deliberately left as manual operations.
@@ -39,17 +51,6 @@
   ansible.builtin.command: metapac sync --no-confirm
   register: metapac_sync
   changed_when: "'nothing to install' not in metapac_sync.stderr"
-
-# Removals are the one piece of package state metapac cannot express, so they
-# stay declared here. See roles/base/vars/packages.yml. The generic package
-# module keeps this distro-agnostic; the pacman-specific `remove_nosave` option
-# was dropped in the process (it only affected pacman's backup-file bookkeeping).
-- name: Packages | Uninstall unwanted packages
-  tags: software,packages
-  become: yes
-  ansible.builtin.package:
-    name: "{{ removed_packages }}"
-    state: absent
 
 - name: Packages | Clean up leftover firefox profile data
   tags: software,packages
