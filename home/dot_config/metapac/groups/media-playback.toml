@@ -3,7 +3,8 @@
 arch = { packages = [
     "vlc",
     "mpv",
-    "haruna",       # mpv front-end for Plasma
-    "feishin-bin",  # Jellyfin/Navidrome music client
-    "fladder-bin",  # Audiobookshelf client
+    "haruna",            # mpv front-end for Plasma
+    "feishin",           # Jellyfin/Navidrome music client
+    "moonfin-bin",       # Jellyfin client
+    "jellyfin-mpv-shim", # Cast from Jellyfin to mpv
 ] }

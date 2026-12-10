@@ -213,7 +213,8 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | mpv | Minimal media player |
 | Haruna | mpv front-end on Plasma |
 | Feishin | Music streaming client (Jellyfin/Navidrome) |
-| Fladder | Audiobook player (Audiobookshelf) |
+| Moonfin | Jellyfin client |
+| jellyfin-mpv-shim | Cast from Jellyfin to mpv |
 
 ## media-creation
 
