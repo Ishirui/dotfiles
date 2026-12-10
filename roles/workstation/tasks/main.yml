@@ -1,5 +1,5 @@
-# The generic desktop-user layer: directory scheme, the full chezmoi config
-# deploy, and desktop services (Vicinae). Everything here is
+# The generic desktop-user layer: directory scheme and desktop services
+# (Vicinae); the user configs themselves are applied by `base`. Everything here is
 # equally valid on a physical machine or a throwaway dev VM — it's the
 # `physical` role that owns the things a VM genuinely can't have (btrfs
 # subvolumes, Syncthing). Applies to the `workstation` group (physical
@@ -11,5 +11,4 @@
 #
 # Shared site-wide vars (username, paths, subvolume map) live in group_vars/all/.
 - include_tasks: 01-fs.yml
-- include_tasks: 02-chezmoi.yml
-- include_tasks: 03-vicinae.yml
+- include_tasks: 02-vicinae.yml

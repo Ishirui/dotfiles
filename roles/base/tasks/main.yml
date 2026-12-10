@@ -1,6 +1,7 @@
 # The distro-agnostic core: bootstrap the declarative tooling, then let metapac
-# own the package set. Physical machines continue into the workstation role;
-# VM hosts stop here.
+# own the package set, deploy the device's SSH key and apply the user configs.
+# Physical machines and desktop VMs continue into the workstation role;
+# headless VMs stop here.
 #
 # Shared site-wide vars (username, filesystem paths, the subvolume map) live in
 # group_vars/all/, so every role and play sees them.
@@ -12,3 +13,4 @@
 - include_tasks: 00-bootstrap.yml
 - include_tasks: 01-packages.yml
 - include_tasks: 02-ssh.yml
+- include_tasks: 03-chezmoi.yml
