@@ -1,0 +1,21 @@
+# The device identity's Incus client certificate, trusted on the homelab
+# server. Only hosts with homelab access have an `incus_client`.
+- name: Incus | Create the config directory
+  tags: secrets,incus
+  ansible.builtin.file:
+    path: "{{ dotconfig_path }}/incus"
+    state: directory
+    mode: "0700"
+  when: incus_client is defined
+
+- name: Incus | Deploy the device's client certificate
+  tags: secrets,incus
+  ansible.builtin.copy:
+    content: "{{ item.content }}"
+    dest: "{{ dotconfig_path }}/incus/{{ item.name }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - { name: client.crt, content: "{{ incus_client.cert }}", mode: "0644" }
+    - { name: client.key, content: "{{ incus_client.key }}", mode: "0600" }
+  no_log: true
+  when: incus_client is defined
