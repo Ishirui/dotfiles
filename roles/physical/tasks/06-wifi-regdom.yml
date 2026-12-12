@@ -1,0 +1,8 @@
+# Without a country, Linux exposes no 6 GHz channels and the Steam Frame
+# adapter can't find the headset. Takes effect after a reboot.
+- name: System | Wi-Fi | Set the regulatory domain
+  become: yes
+  ansible.builtin.copy:
+    content: "options cfg80211 ieee80211_regdom=FR\n"
+    dest: /etc/modprobe.d/cfg80211.conf
+    mode: "0644"
