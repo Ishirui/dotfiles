@@ -9,4 +9,5 @@ arch = { packages = [
     "aria2",
     "yt-dlp",
     "xh",
+    "immich-go",
 ] }

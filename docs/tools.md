@@ -87,6 +87,10 @@ These need no display, and make up the `dev-vm` row.
 | Trippy (`trip`) | TUI traceroute/network diagnostics |
 | Wireshark | Packet capture/analysis; `tshark` is the half that matters on a VM |
 | WireGuard tools | VPN config (`wg`, `wg-quick`) |
+| Tailscale | Mesh VPN |
+| bind (`dig`) | DNS lookups |
+| iperf3 | Network throughput testing |
+| whois | Domain lookups |
 
 ## credentials
 
@@ -148,6 +152,11 @@ candidate list is a comment in the group file.
 | Tool | Purpose |
 |---|---|
 | lazydocker | TUI for Docker; talks to the API, so it drives a remote `DOCKER_HOST` with no local engine |
+| Incus | CLI for the homelab Incus remotes |
+| kubectl | Kubernetes CLI |
+| Helm | Kubernetes package manager |
+| helmfile | Declarative Helm releases |
+| k9s | Kubernetes TUI |
 
 ## transfers
 
@@ -159,6 +168,7 @@ candidate list is a comment in the group file.
 | aria2 | Multi-protocol downloader |
 | yt-dlp | Video/audio downloader |
 | xh | Modern `curl` for HTTP APIs |
+| immich-go | Bulk uploads to Immich |
 
 ---
 

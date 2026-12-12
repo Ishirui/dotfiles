@@ -1,6 +1,13 @@
-# Container management clients. lazydocker talks to the Docker API, so it works
-# against a remote DOCKER_HOST with no local engine installed.
+# Container and cluster management clients, for engines hosted elsewhere.
+# lazydocker talks to the Docker API, so it works against a remote DOCKER_HOST
+# with no local engine installed. Arch has no client-only incus package: the
+# daemon is installed too, but stays off unless incus.socket is enabled.
 
 arch = { packages = [
     "lazydocker",
+    "incus",
+    "kubectl",
+    "helm",
+    "helmfile",
+    "k9s",
 ] }
