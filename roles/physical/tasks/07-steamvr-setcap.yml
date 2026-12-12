@@ -1,0 +1,49 @@
+# SteamVR asks for CAP_SYS_NICE on vrcompositor-launcher (async reprojection),
+# and every SteamVR update replaces the binary and drops it. A path unit
+# re-applies it whenever the file changes. The ExecCondition skips files that
+# already have it, since setcap itself is a change the path unit sees.
+- name: SteamVR | Install the setcap units
+  become: yes
+  ansible.builtin.copy:
+    content: "{{ item.content }}"
+    dest: "/etc/systemd/system/{{ item.name }}"
+    mode: "0644"
+  loop:
+    - name: steamvr-setcap.path
+      content: |
+        [Unit]
+        Description=Watch SteamVR's compositor launcher for updates
+
+        [Path]
+        PathChanged={{ steamvr_compositor }}
+
+        [Install]
+        WantedBy=multi-user.target
+    - name: steamvr-setcap.service
+      content: |
+        [Unit]
+        Description=Give SteamVR's compositor launcher CAP_SYS_NICE
+        ConditionPathExists={{ steamvr_compositor }}
+
+        [Service]
+        Type=oneshot
+        ExecCondition=/bin/sh -c '! getcap "$0" | grep -q cap_sys_nice' {{ steamvr_compositor }}
+        ExecStart=/usr/bin/setcap CAP_SYS_NICE=eip {{ steamvr_compositor }}
+  loop_control:
+    label: "{{ item.name }}"
+  vars:
+    steamvr_compositor: "{{ dotlocalshare_path }}/Steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher"
+
+- name: SteamVR | Watch for updates
+  become: yes
+  ansible.builtin.systemd_service:
+    name: steamvr-setcap.path
+    enabled: true
+    state: started
+    daemon_reload: true
+
+# Covers a SteamVR that was installed before the watcher existed.
+- name: SteamVR | Apply the capability now
+  become: yes
+  ansible.builtin.command: systemctl start steamvr-setcap.service
+  changed_when: false

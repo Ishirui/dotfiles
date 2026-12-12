@@ -12,3 +12,4 @@
 - include_tasks: 04-bluetooth.yml
 - include_tasks: 05-localsend-ufw.yml
 - include_tasks: 06-wifi-regdom.yml
+- include_tasks: 07-steamvr-setcap.yml
