@@ -348,6 +348,10 @@ workstation Ansible role.
 | Kamoso | Webcam app — both machines have webcams |
 | CUPS | Driverless printing (IPP), for the day a printer exists |
 | Print Manager | KDE print queue/settings UI |
+| KDE Connect | Phone integration |
+| nvme-cli | NVMe health and firmware info |
+| smartmontools | Disk health (`smartctl`) |
+| usbutils | `lsusb` |
 
 ---
 

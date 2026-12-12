@@ -6,4 +6,8 @@ arch = { packages = [
     # no printer is owned today, this is for printing at shops / other people's
     "cups",
     "print-manager",
+    "kdeconnect",   # Phone integration
+    "nvme-cli",     # NVMe health and firmware
+    "smartmontools", # Disk health (smartctl)
+    "usbutils",     # lsusb
 ] }
