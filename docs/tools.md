@@ -330,6 +330,7 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | chezmoi_modify_manager | Merges the declared KDE INI settings into the live files |
 | wl-clipboard | Wayland clipboard CLI, used by fish's copy/paste |
 | Noto CJK | Japanese/Chinese/Korean glyphs |
+| fcitx5 + Mozc | Japanese input, toggled with Meta+Space |
 
 ## backups
 

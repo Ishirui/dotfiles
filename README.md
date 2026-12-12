@@ -98,7 +98,6 @@ feat: more transparency and less flatness for KDE, Zed, opencode, terminal theme
 - Dolphin, Kate, Okular...
 - SSH and GPG keys - especially with Git
 - Face unlock (package `Howdy` on Arch)
-- Japanese input (fcitx5 + mozc) — both machines, separate project
 - Sync appearance on other apps: discord, zen, obsidian
 
 - Create windows VM and setup winapps (maybe download a machine image from my server ?)

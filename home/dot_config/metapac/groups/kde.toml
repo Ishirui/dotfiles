@@ -21,4 +21,9 @@ arch = { packages = [
     "chezmoi_modify_manager",
     "wl-clipboard",                             # Wayland clipboard CLI (fish copy/paste)
     "noto-fonts-cjk",                           # CJK glyphs
+    "fcitx5",                                   # Input method framework
+    "fcitx5-mozc",                              # Japanese input
+    "fcitx5-gtk",
+    "fcitx5-qt",
+    "fcitx5-configtool",
 ] }
