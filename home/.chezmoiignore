@@ -31,6 +31,8 @@
 .config/rbw
 .config/environment.d
 .config/fcitx5
+.config/electron-flags.conf
+.config/chromium-flags.conf
 {{ end -}}
 
 {{- /* macOS-only targets. */ -}}
