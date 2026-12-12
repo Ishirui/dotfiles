@@ -57,6 +57,9 @@ These need no display, and make up the `dev-vm` row.
 | Superfile (`spf`) | TUI file manager |
 | ouch | Compression/decompression via `pack`/`unpack` |
 | unzip | Archive extraction |
+| ncdu | Interactive disk usage |
+| sd | Modern `sed` |
+| glow | Markdown rendered in the terminal |
 
 ## data
 
@@ -65,6 +68,7 @@ These need no display, and make up the `dev-vm` row.
 | jq | JSON processing |
 | jless | Interactive JSON pager |
 | VisiData (`vd`) | TUI tabular data explorer |
+| yq | `jq` for YAML/TOML/XML (mikefarah) |
 
 ## monitoring
 
@@ -72,6 +76,8 @@ These need no display, and make up the `dev-vm` row.
 |---|---|
 | btop | System monitor, the `htop` replacement |
 | Fastfetch | System info in terminals |
+| duf | Modern `df` |
+| procs | Modern `ps` |
 
 ## network
 
@@ -104,6 +110,16 @@ These need no display, and make up the `dev-vm` row.
 | OpenCode | Terminal AI coding agent |
 | chezmoi | Deploys the user configs; also installed during bootstrap |
 | metapac | Installs the packages in this catalogue; manages itself |
+| GitHub CLI (`gh`) | GitHub from the terminal |
+| delta | Syntax-highlighted diff pager |
+| ShellCheck | Shell script linter |
+| ansible-lint | Ansible linter |
+| just | Task runner |
+| hyperfine | Command benchmarking |
+| tokei | Lines-of-code statistics |
+| Language servers | gopls, ruff, pyright, yaml-, dockerfile-, bash- and ansible-language-server, taplo, terraform-ls — for OpenCode and neovim (Zed fetches its own) |
+| tflint | Terraform linter |
+| pre-commit | Git hook manager |
 
 Language servers for Zed, OpenCode and CLI use are still unpicked — the
 candidate list is a comment in the group file.
@@ -142,6 +158,7 @@ candidate list is a comment in the group file.
 | wget | HTTP transfers |
 | aria2 | Multi-protocol downloader |
 | yt-dlp | Video/audio downloader |
+| xh | Modern `curl` for HTTP APIs |
 
 ---
 

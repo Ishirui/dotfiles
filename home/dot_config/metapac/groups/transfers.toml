@@ -8,4 +8,5 @@ arch = { packages = [
     "wget",
     "aria2",
     "yt-dlp",
+    "xh",
 ] }

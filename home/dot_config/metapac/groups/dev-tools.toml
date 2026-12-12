@@ -5,9 +5,7 @@
 # to exist before metapac can run at all. Declared here so they are not
 # reported unmanaged.
 #
-# Language servers for Zed, OpenCode and CLI use are still unpicked. Candidates:
-#   gopls, ruff, pyright, yaml-language-server, ansible-language-server,
-#   ansible-lint, dockerfile-language-server, taplo-cli, bash-language-server
+# The language servers serve OpenCode and neovim; Zed fetches its own.
 
 arch = { packages = [
     "git",
@@ -19,4 +17,22 @@ arch = { packages = [
     "ansible",
     "sops",
     "age",
+    "github-cli",   # GitHub CLI (gh)
+    "git-delta",    # Diff pager
+    "shellcheck",   # Shell linter
+    "ansible-lint", # Ansible linter
+    "just",         # Task runner
+    "hyperfine",    # CLI benchmarking
+    "tokei",        # Code statistics
+    "gopls",
+    "ruff",
+    "pyright",
+    "yaml-language-server",
+    "dockerfile-language-server",
+    "bash-language-server",
+    "ansible-language-server",
+    "taplo-cli",
+    "terraform-ls-bin",
+    "tflint",       # Terraform linter
+    "pre-commit",   # Git hook manager
 ] }

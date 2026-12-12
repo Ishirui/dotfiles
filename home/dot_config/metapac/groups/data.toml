@@ -6,4 +6,5 @@ arch = { packages = [
     "jq",
     "jless",        # Interactive JSON pager
     "visidata",     # TUI tabular data explorer (vd)
+    "go-yq",        # jq for YAML
 ] }

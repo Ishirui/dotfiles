@@ -3,4 +3,6 @@
 arch = { packages = [
     "btop",         # Modern htop
     "fastfetch",    # For style
+    "duf",          # Modern df
+    "procs",        # Modern ps
 ] }
