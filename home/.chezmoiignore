@@ -29,6 +29,8 @@
 .local/share/applications
 .local/share/konsole
 .config/rbw
+.config/environment.d
+.config/fcitx5
 {{ end -}}
 
 {{- /* macOS-only targets. */ -}}

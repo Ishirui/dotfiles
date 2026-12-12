@@ -1,0 +1,12 @@
+[Hotkey]
+# Enumerate when holding the trigger keys
+EnumerateWithTriggerKeys=True
+
+# Meta+Space toggles Mozc; Ctrl+Space stays free for editors and the shell.
+[Hotkey/TriggerKeys]
+0=Super+space
+
+# Cleared: they default to Meta+Space and Meta+Shift+Space.
+[Hotkey/EnumerateGroupForwardKeys]
+
+[Hotkey/EnumerateGroupBackwardKeys]
