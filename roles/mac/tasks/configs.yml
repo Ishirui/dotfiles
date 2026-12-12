@@ -28,3 +28,16 @@
   ansible.builtin.command: chezmoi apply --force --verbose
   register: chezmoi_apply
   changed_when: (chezmoi_apply.stdout | length) > 0
+
+# ~/.gitconfig belongs to the company tooling and sets the work identity, and
+# it's read after ~/.config/git/config. So the switch to the personal identity
+# for Ishirui/* repos has to be appended to it.
+- name: Use the personal git identity in Ishirui repos
+  ansible.builtin.blockinfile:
+    path: "/Users/{{ username }}/.gitconfig"
+    marker: "# {mark} dotfiles: personal identity"
+    block: |
+      [includeIf "hasconfig:remote.*.url:git@github.com:Ishirui/**"]
+      	path = ~/.config/git/personal
+      [includeIf "hasconfig:remote.*.url:https://github.com/Ishirui/**"]
+      	path = ~/.config/git/personal
