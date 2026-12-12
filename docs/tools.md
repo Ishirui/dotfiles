@@ -145,7 +145,7 @@ candidate list is a comment in the group file.
 
 | Tool | Purpose |
 |---|---|
-| Docker | The container engine; group membership unchanged |
+| Docker | The container engine; socket-activated, user in the `docker` group |
 | Docker Compose | `docker compose` plugin |
 | Docker Buildx | BuildKit builder (`docker buildx`) |
 

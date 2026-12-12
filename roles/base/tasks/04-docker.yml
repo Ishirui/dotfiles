@@ -1,0 +1,18 @@
+# Docker comes from the `containers` metapac group, which every Linux row takes.
+# Socket activation starts the daemon on first use.
+- name: Docker | Enable the socket
+  tags: software,docker
+  become: yes
+  ansible.builtin.systemd_service:
+    name: docker.socket
+    enabled: true
+    state: started
+
+# Membership in `docker` is root-equivalent; takes effect at the next login.
+- name: Docker | Let the user run docker without sudo
+  tags: software,docker
+  become: yes
+  ansible.builtin.user:
+    name: "{{ username }}"
+    groups: docker
+    append: true
