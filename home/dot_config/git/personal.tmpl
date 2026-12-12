@@ -1,0 +1,16 @@
+# The personal identity: included unconditionally on Linux, and for Ishirui/*
+# repos on the work Mac (through ~/.gitconfig, which keeps the work signing key).
+[user]
+	email = veyrencpierrelouis@gmail.com
+[gpg "ssh"]
+	allowedSignersFile = ~/.config/git/allowed_signers
+{{- if eq .chezmoi.os "linux" }}
+[user]
+	signingKey = {{ .chezmoi.homeDir }}/.ssh/id_ed25519
+[gpg]
+	format = ssh
+[commit]
+	gpgSign = true
+[tag]
+	gpgSign = true
+{{- end }}
