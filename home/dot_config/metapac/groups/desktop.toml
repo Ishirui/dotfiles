@@ -15,4 +15,6 @@ arch = { packages = [
     "bitwarden",        # Password manager
     "flatpak",
     "webapp-manager",   # Websites as app windows
+    "okular",           # Document viewer
+    "kcolorchooser",    # Screen colour picker
 ] }

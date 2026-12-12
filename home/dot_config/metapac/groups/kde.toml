@@ -19,4 +19,6 @@ arch = { packages = [
     "catppuccin-plasma-colorscheme-mocha",
     "otf-monaspace-nerd",                       # Terminal/UI font
     "chezmoi_modify_manager",
+    "wl-clipboard",                             # Wayland clipboard CLI (fish copy/paste)
+    "noto-fonts-cjk",                           # CJK glyphs
 ] }

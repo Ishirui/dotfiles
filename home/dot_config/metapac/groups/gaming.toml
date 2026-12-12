@@ -18,4 +18,5 @@ arch = { packages = [
     "steam",
     "goverlay",                     # MangoHud/Gamescope configurator
     "sunshine",                     # Moonlight host
+    "moonlight-qt",                 # Sunshine client
 ] }

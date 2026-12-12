@@ -10,4 +10,5 @@ arch = { packages = [
     "obs-studio",
     "easyeffects",  # Per-app PipeWire effects
     "helvum",       # PipeWire patch panel
+    "imagemagick",  # CLI image conversion
 ] }

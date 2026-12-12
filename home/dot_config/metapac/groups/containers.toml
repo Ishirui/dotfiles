@@ -3,4 +3,6 @@
 
 arch = { packages = [
     "docker",
+    "docker-compose",
+    "docker-buildx",
 ] }

@@ -146,6 +146,8 @@ candidate list is a comment in the group file.
 | Tool | Purpose |
 |---|---|
 | Docker | The container engine; group membership unchanged |
+| Docker Compose | `docker compose` plugin |
+| Docker Buildx | BuildKit builder (`docker buildx`) |
 
 ## container-tools
 
@@ -203,6 +205,7 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | Tool | Purpose |
 |---|---|
 | virt-manager | libvirt VM management |
+| QEMU | Hypervisor behind virt-manager |
 
 ## comms
 
@@ -260,6 +263,7 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | OBS Studio | Screen recording/streaming |
 | EasyEffects | PipeWire effects (EQ, filters) per-app |
 | Helvum | PipeWire patch panel |
+| ImageMagick | CLI image conversion |
 
 ## gaming
 
@@ -278,6 +282,7 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | GOverlay | MangoHud/GameScope configurator |
 | MangoHud | In-game overlay (via CachyOS metapackage) |
 | Sunshine | Game streaming host (Moonlight) |
+| Moonlight | Streaming client for Sunshine |
 
 ## gaming-mods
 
@@ -304,6 +309,8 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | Bitwarden | Password manager |
 | Flatpak | Sandboxed app runtime |
 | Web App Manager | Websites as standalone app windows (Monkeytype) |
+| Okular | PDF/document viewer |
+| KColorChooser | Screen colour picker |
 
 ## kde
 
@@ -321,6 +328,8 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | Catppuccin | Plasma color schemes (Macchiato/Mocha) |
 | Monaspace Nerd Font | Terminal/UI font |
 | chezmoi_modify_manager | Merges the declared KDE INI settings into the live files |
+| wl-clipboard | Wayland clipboard CLI, used by fish's copy/paste |
+| Noto CJK | Japanese/Chinese/Korean glyphs |
 
 ## backups
 
