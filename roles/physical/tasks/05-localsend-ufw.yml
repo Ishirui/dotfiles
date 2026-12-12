@@ -1,0 +1,10 @@
+- name: System | Firewall | Allow LocalSend from the home LAN
+  become: yes
+  community.general.ufw:
+    rule: allow
+    direction: in
+    from_ip: "{{ home_lan }}"
+    port: "53317"
+    proto: "{{ item }}"
+    comment: LocalSend
+  loop: [tcp, udp]

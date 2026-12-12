@@ -1,0 +1,2 @@
+# The home LAN, for firewall rules that only open services to local devices.
+home_lan: 172.16.100.0/24

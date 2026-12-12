@@ -10,3 +10,4 @@
 - include_tasks: 02-syncthing.yml
 - include_tasks: 03-steam-frame-ufw.yml
 - include_tasks: 04-bluetooth.yml
+- include_tasks: 05-localsend-ufw.yml
