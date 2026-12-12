@@ -104,14 +104,6 @@ feat: more transparency and less flatness for KDE, Zed, opencode, terminal theme
 - Create windows VM and setup winapps (maybe download a machine image from my server ?)
 - Some kind of sandbox or VM for cracked games (esp. lenny)
 
-### Extra packages
-Add these to the relevant group file under `home/dot_config/metapac/groups/`:
-- betterbird-bin (AUR) — `comms`
-- zapzap (whatsapp client, AUR) — `comms`
-- freetube-bin (AUR) — `media-playback`
-- yt-dlp — `transfers`
-- webapp-manager (for Monkeytype) — `desktop`
-
 # Hard to do
 - Automate the add of second drive to btrfs array - seems dangerous, not hard to do manually. Also need to hide the shortcut from Dolphin which is a lot of annoying XML parsing.
 

@@ -141,6 +141,7 @@ candidate list is a comment in the group file.
 | curl | HTTP transfers; also installed during bootstrap |
 | wget | HTTP transfers |
 | aria2 | Multi-protocol downloader |
+| yt-dlp | Video/audio downloader |
 
 ---
 
@@ -183,6 +184,8 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | Vesktop | Discord client |
 | Telegram Desktop | Messaging |
 | Zoom | Video calls |
+| Betterbird | Mail client (Thunderbird fork) |
+| ZapZap | WhatsApp client |
 
 ## notes
 
@@ -215,6 +218,7 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | Feishin | Music streaming client (Jellyfin/Navidrome) |
 | Moonfin | Jellyfin client |
 | jellyfin-mpv-shim | Cast from Jellyfin to mpv |
+| FreeTube | Private YouTube client |
 
 ## media-creation
 
@@ -272,6 +276,7 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 | Krokiet | Bulk file cleanup and organization |
 | Bitwarden | Password manager |
 | Flatpak | Sandboxed app runtime |
+| Web App Manager | Websites as standalone app windows (Monkeytype) |
 
 ## kde
 

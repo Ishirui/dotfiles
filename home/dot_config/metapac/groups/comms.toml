@@ -4,4 +4,6 @@ arch = { packages = [
     "vesktop-bin",      # Discord client
     "telegram-desktop",
     "zoom",
+    "betterbird-bin",   # Mail client
+    "zapzap",           # WhatsApp client
 ] }

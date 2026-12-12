@@ -7,4 +7,5 @@ arch = { packages = [
     "feishin",           # Jellyfin/Navidrome music client
     "moonfin-bin",       # Jellyfin client
     "jellyfin-mpv-shim", # Cast from Jellyfin to mpv
+    "freetube",          # Private YouTube client
 ] }

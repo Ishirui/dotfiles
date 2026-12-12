@@ -14,4 +14,5 @@ arch = { packages = [
     "krokiet-bin",      # Bulk file cleanup
     "bitwarden",        # Password manager
     "flatpak",
+    "webapp-manager",   # Websites as app windows
 ] }
