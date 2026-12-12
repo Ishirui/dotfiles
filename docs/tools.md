@@ -352,6 +352,8 @@ workstation Ansible role.
 | nvme-cli | NVMe health and firmware info |
 | smartmontools | Disk health (`smartctl`) |
 | usbutils | `lsusb` |
+| wireless-regdb | Wi-Fi regulatory database (6 GHz for the Steam Frame) |
+| iw | Wi-Fi CLI (`iw reg get`) |
 
 ---
 

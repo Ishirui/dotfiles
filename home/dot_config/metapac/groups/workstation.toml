@@ -10,4 +10,6 @@ arch = { packages = [
     "nvme-cli",     # NVMe health and firmware
     "smartmontools", # Disk health (smartctl)
     "usbutils",     # lsusb
+    "wireless-regdb", # Wi-Fi regulatory database
+    "iw",            # Wi-Fi CLI
 ] }
