@@ -1,0 +1,18 @@
+# Zen reads system policies from /etc/zen/policies; this file replaces the one
+# shipped in the package, so it repeats the package's DisableAppUpdate (pacman
+# updates Zen) and DefaultSerialGuardSetting.
+- name: Zen | Create the policies directory
+  tags: software,zen
+  become: yes
+  ansible.builtin.file:
+    path: /etc/zen/policies
+    state: directory
+    mode: "0755"
+
+- name: Zen | Deploy the browser policies
+  tags: software,zen
+  become: yes
+  ansible.builtin.copy:
+    src: zen-policies.json
+    dest: /etc/zen/policies/policies.json
+    mode: "0644"
