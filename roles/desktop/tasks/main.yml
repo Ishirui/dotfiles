@@ -3,6 +3,7 @@
 # machines lives in the workstation role, and the tooling/package layer in
 # base — this role only runs for the [desktop] inventory group.
 - include_tasks: fancontrol.yml
+- include_tasks: sunshine.yml
 
 - block:
     - name: KDE | Display | Configure displays

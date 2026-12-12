@@ -1,0 +1,26 @@
+# The ports Moonlight connects to when streaming from Cuboid.
+- name: System | Firewall | Allow Moonlight streaming from the home LAN
+  become: yes
+  community.general.ufw:
+    rule: allow
+    direction: in
+    from_ip: "{{ home_lan }}"
+    port: "{{ item.port }}"
+    proto: "{{ item.proto }}"
+    comment: Sunshine
+  loop:
+    - { port: "47984", proto: tcp }
+    - { port: "47989", proto: tcp }
+    - { port: "48010", proto: tcp }
+    - { port: "47998:48000", proto: udp }
+    - { port: "48002", proto: udp }
+    - { port: "48010", proto: udp }
+
+# Starts with the Plasma session. The package itself grants the capture
+# capability; pairing with Moonlight happens once in the web UI.
+- name: Sunshine | Enable the user service
+  become: no
+  ansible.builtin.systemd_service:
+    name: app-dev.lizardbyte.app.Sunshine.service
+    scope: user
+    enabled: true
