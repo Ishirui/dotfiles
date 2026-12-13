@@ -69,6 +69,7 @@
 
     - name: System | BTRFS | Backup | Configure btrbk.timer override for hourly snapshots
       become: yes
+      register: btrbk_override
       copy:
         dest: /etc/systemd/system/btrbk.timer.d/override.conf
         mode: "0644"
@@ -82,4 +83,5 @@
       systemd:
         name: btrbk.timer
         enabled: true
-        state: restarted
+        state: "{{ 'restarted' if btrbk_override.changed else 'started' }}"
+        daemon_reload: "{{ btrbk_override.changed }}"
