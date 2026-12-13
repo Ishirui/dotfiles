@@ -1,7 +1,10 @@
 # Setup required subvolumes
+# Asked of the mounted filesystem rather than parsed from fstab, which names the
+# root by device path (/dev/mapper/luks-...) when it's encrypted.
 - name: System | BTRFS | Figure out filesystem UUID
-  shell: "cat /etc/fstab | grep '/ ' | cut -d' ' -f1 | cut -d'=' -f2"
+  command: findmnt --noheadings --output UUID /
   register: get_uuid
+  changed_when: false
 
 - name: System | BTRFS | Print UUID
   debug:
