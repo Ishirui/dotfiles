@@ -4,6 +4,7 @@ Hi ! This is my dotfiles repository, which contains configuration files for vari
 This includes standard things like shell configs, editor configs etc. but also more specific things like my KDE Plasma configuration, which is a bit more involved to set up.
 
 This repo is also a valid Ansible configuration for easily setting up my new machines as I like them :)
+To set up a new machine, follow [docs/bootstrap.md](docs/bootstrap.md).
 
 There are three layers to the setup:
 - **Ansible** (roles + `local.yml`) does system-level setup and bootstraps the other two. The roles are layered: `base` (distro-agnostic bootstrap, metapac wiring, the device's SSH key and the full chezmoi apply, all a headless `dev-vm` box needs) → `physical` (the physical machines only: btrfs subvolumes, snapper/btrbk, syncthing, bluetooth — nothing a VM can meaningfully have) → `workstation` (the full desktop-user experience: directory scheme, Vicinae — shared by the physical machines and `gui-vm` remote workstations alike) → the per-machine `desktop`/`laptop` roles (Cuboid's fan control and display layout; Vertex's fingerprint PAM, TLP, LLL and display layout).
