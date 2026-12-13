@@ -1,5 +1,5 @@
-# LenovoLegionLinux: the kernel module ships as lenovolegionlinux-dkms-git,
-# which pulls in the tooling package (legion_cli / legion_gui / legiond) — all
+# LenovoLegionLinux: the kernel module ships as lenovolegionlinux-dkms, which
+# pulls in the tooling package (legion_cli / legion_gui / legiond) — all
 # declared in machines/vertex.toml. DKMS rebuilds the module on every kernel
 # update, against the kernel headers also declared there.
 #
@@ -8,15 +8,6 @@
 # https://github.com/johnfanv2/LenovoLegionLinux):
 #   systemctl enable --now legiond.service legiond-onresume.service legiond-cpuset.timer
 
-# CachyOS's lenovolegionlinux-git unit requires acpid for AC plug events.
-- name: System | Legion | Enable acpid
-  tags: system,legion,service
-  become: yes
-  ansible.builtin.systemd_service:
-    name: acpid.service
-    enabled: true
-    state: started
-
 - name: System | Legion | Enable the LLL support daemon
   tags: system,legion,service
   become: yes
@@ -24,6 +15,7 @@
     name: legiond.service
     enabled: true
     state: started
+    daemon_reload: true
 
 - name: System | Legion | Enable the LLL resume hook
   tags: system,legion,service

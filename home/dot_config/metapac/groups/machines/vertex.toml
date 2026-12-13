@@ -16,12 +16,11 @@ arch = { packages = [
     "mesa-utils",              # glxinfo/eglinfo to verify PRIME offload
     "nvtop",                   # TUI monitor for both GPUs
     "amdgpu_top",              # iGPU monitor
-    # Lenovo Legion — LLL driver + tooling. The DKMS package pulls in
-    # lenovolegionlinux-git (legion_cli / legion_gui / legiond) and rebuilds
-    # the kernel module on every kernel update, so kernel headers must be
-    # installed alongside the CachyOS kernels.
-    "lenovolegionlinux-dkms-git",
-    "acpid",                   # legiond.service Requires= it (AC events)
+    # Lenovo Legion — LLL driver + tooling, CachyOS's stable release. The DKMS
+    # package pulls in lenovolegionlinux (legion_cli / legion_gui / legiond)
+    # and rebuilds the kernel module on every kernel update, so kernel headers
+    # must be installed alongside the CachyOS kernels.
+    "lenovolegionlinux-dkms",
     "linux-cachyos-headers",   # DKMS builds the Legion module against each kernel
     "linux-cachyos-lts-headers",
     "lm_sensors",
