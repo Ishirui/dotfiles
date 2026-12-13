@@ -49,3 +49,24 @@
     name:
       - metapac
       - chezmoi_modify_manager
+
+# Some AUR packages replace a repo package that the sync would otherwise pull
+# in first as a dependency (libfprint-tod for fprintd's libfprint), and pacman
+# won't swap them unattended. So they go in before the sync: the stock package
+# is removed without its dependents, and the replacement provides it again.
+- name: Bootstrap | Arch | Remove packages replaced from the AUR
+  tags: software,core,bootstrap
+  become: yes
+  community.general.pacman:
+    name: "{{ item.replaces }}"
+    state: absent
+    force: true
+  loop: "{{ aur_replacements | default([]) }}"
+
+- name: Bootstrap | Arch | Install their AUR replacements
+  tags: software,core,bootstrap
+  become: no
+  kewlfft.aur.aur:
+    use: paru
+    name: "{{ aur_replacements | map(attribute='package') | list }}"
+  when: aur_replacements is defined

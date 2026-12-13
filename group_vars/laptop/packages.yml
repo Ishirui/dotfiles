@@ -1,0 +1,4 @@
+# AUR packages that replace a repo one; installed before the metapac sync (see
+# roles/base/tasks/00-bootstrap-arch.yml). Also declared in machines/vertex.toml.
+aur_replacements:
+  - { replaces: libfprint, package: libfprint-tod } # The Goodix TOD driver needs it
