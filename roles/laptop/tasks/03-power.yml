@@ -11,26 +11,21 @@
 # (currently on), exposed by LLL as `legion_cli conservation-mode` and by an
 # Fn keyboard shortcut.
 #
-# Consequence of TLP: power-profiles-daemon must be deactivated, so KDE's
+# Consequence of TLP: power-profiles-daemon is masked, so KDE's
 # battery applet loses its profile switcher. Fn+Q still switches the Legion
 # platform profile at the firmware level, and legiond reacts to it.
 
-- name: System | Power | Check for power-profiles-daemon
-  tags: system,power
-  ansible.builtin.stat:
-    path: /usr/lib/systemd/system/power-profiles-daemon.service
-  register: ppd_unit
-
-# TLP requires power-profiles-daemon to be deactivated; a plain disable covers
-# it idempotently whether or not the tlp package already did it.
-- name: System | Power | Deactivate power-profiles-daemon
+# Masked, not just disabled: power-profiles-daemon is D-Bus activatable (Plasma
+# queries it) and declares Conflicts=tlp.service, so an activation cancels
+# TLP's start. Masking also blocks it if the package comes back later.
+- name: System | Power | Mask power-profiles-daemon
   tags: system,power,service
   become: yes
   ansible.builtin.systemd_service:
     name: power-profiles-daemon.service
     state: stopped
     enabled: false
-  when: ppd_unit.stat.exists
+    masked: true
 
 - name: System | Power | Enable TLP
   tags: system,power,service
