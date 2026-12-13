@@ -4,5 +4,5 @@
 
 arch = { packages = [
     "zed",
-    "cursor-bin",   # AI-oriented editor
+    "visual-studio-code-bin", # VS Code; settings and extensions from home/
 ] }

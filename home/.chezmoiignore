@@ -33,6 +33,7 @@
 .config/fcitx5
 .config/electron-flags.conf
 .config/chromium-flags.conf
+.config/Code
 {{ end -}}
 
 {{- /* macOS-only targets. */ -}}

@@ -1,0 +1,64 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+# Installs the VS Code extensions listed below that are missing. chezmoi re-runs
+# this whenever the list changes. Extensions are only ever added: remove one
+# from VS Code itself after dropping it here.
+
+set -euo pipefail
+command -v code >/dev/null || exit 0
+
+extensions=(
+    alefragnani.bookmarks
+    alexdauenhauer.catppuccin-noctis
+    anthropic.claude-code
+    bierner.markdown-emoji
+    bierner.markdown-preview-github-styles
+    bradlc.vscode-tailwindcss
+    catppuccin.catppuccin-vsc
+    charliermarsh.ruff
+    dnut.rewrap-revived
+    docker.docker
+    ecmel.vscode-html-css
+    esbenp.prettier-vscode
+    github.vscode-github-actions
+    github.vscode-pull-request-github
+    golang.go
+    hashicorp.terraform
+    jasonnutter.vscode-codeowners
+    kenan-salar.calmppuccin-vscode
+    ms-azuretools.vscode-containers
+    ms-azuretools.vscode-docker
+    ms-kubernetes-tools.vscode-kubernetes-tools
+    ms-python.debugpy
+    ms-python.mypy-type-checker
+    ms-python.python
+    ms-toolsai.jupyter
+    ms-toolsai.jupyter-keymap
+    ms-toolsai.jupyter-renderers
+    ms-toolsai.vscode-jupyter-cell-tags
+    ms-toolsai.vscode-jupyter-slideshow
+    ms-vscode-remote.remote-ssh-edit
+    ms-vscode.remote-explorer
+    ms-vsliveshare.vsliveshare
+    openai.chatgpt
+    redhat.vscode-xml
+    redhat.vscode-yaml
+    sst-dev.opencode
+    timonwong.shellcheck
+    typescriptteam.native-preview
+    usernamehw.errorlens
+    vscodevim.vim
+    yzhang.markdown-all-in-one
+)
+
+installed=$(code --list-extensions | tr '[:upper:]' '[:lower:]')
+failed=()
+for ext in "${extensions[@]}"; do
+    grep -qx "${ext,,}" <<<"$installed" && continue
+    code --install-extension "$ext" --force || failed+=("$ext")
+done
+if (( ${#failed[@]} )); then
+    echo "Failed to install: ${failed[*]}" >&2
+    exit 1
+fi
+{{ end -}}

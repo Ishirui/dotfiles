@@ -181,7 +181,7 @@ candidate list is a comment in the group file.
 | Tool | Purpose |
 |---|---|
 | Zed | Main editor; settings/keymap/theme deployed by chezmoi |
-| Cursor | AI-oriented editor |
+| VS Code | Microsoft's build; settings and extension list managed by chezmoi (Linux) |
 
 ## dev-tools-gui
 
