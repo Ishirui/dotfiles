@@ -1,4 +1,6 @@
-# Syncthing: apply the declared folders/devices/options to the generated config.
+# Syncthing: apply the declared folders, devices and options through the
+# running daemon's REST API, writing only what differs. Folders and devices
+# that aren't declared (e.g. ones the introducer shared) are left alone.
 # The daemon and its tray/CLI tooling are declared in
 # home/dot_config/metapac/groups/sync.toml.
 
@@ -8,81 +10,111 @@
     file: "{{ playbook_dir }}/system/syncthing_config.yaml"
     name: syncthing_data
 
-- name: Syncthing | Check if config exists
+- name: Syncthing | Enable and start the user service
   tags: software,homelab,tools,gui
-  stat:
-    path: "{{ dotlocalshare_path }}/../state/syncthing/config.xml"
-  register: syncthing_config_stat
-
-- name: Syncthing | Start Syncthing to generate initial config
-  tags: software,homelab,tools,gui
-  systemd:
+  ansible.builtin.systemd_service:
     name: syncthing
-    state: started
     scope: user
-  when: not syncthing_config_stat.stat.exists
+    enabled: true
+    state: started
 
-- name: Syncthing | Wait for config to be generated
+- name: Syncthing | Wait for the generated config
   tags: software,homelab,tools,gui
-  wait_for:
+  ansible.builtin.wait_for:
     path: "{{ dotlocalshare_path }}/../state/syncthing/config.xml"
     timeout: 30
-  when: not syncthing_config_stat.stat.exists
 
-- name: Syncthing | Stop Syncthing before modifying config
+- name: Syncthing | Read the API address and key
   tags: software,homelab,tools,gui
-  systemd:
-    name: syncthing
-    state: stopped
-    scope: user
-  ignore_errors: true
-
-- name: Syncthing | Remove existing folders (to avoid duplicates)
-  tags: software,homelab,tools,gui
-  xml:
+  community.general.xml:
     path: "{{ dotlocalshare_path }}/../state/syncthing/config.xml"
-    xpath: /configuration/folder
-    state: absent
+    xpath: "/configuration/gui/{{ item }}"
+    content: text
+  loop: [address, apikey]
+  register: syncthing_gui
+  no_log: true
 
-- name: Syncthing | Remove existing devices (to avoid duplicates)
+- name: Syncthing | Point at the local API
   tags: software,homelab,tools,gui
-  xml:
-    path: "{{ dotlocalshare_path }}/../state/syncthing/config.xml"
-    xpath: /configuration/device
-    state: absent
+  ansible.builtin.set_fact:
+    syncthing_api: "http://{{ syncthing_gui.results[0].matches[0].address | replace('0.0.0.0', '127.0.0.1') }}/rest"
+    syncthing_headers:
+      X-API-Key: "{{ syncthing_gui.results[1].matches[0].apikey }}"
+  no_log: true
 
-- name: Syncthing | Add folders to configuration
+- name: Syncthing | Wait for the API
   tags: software,homelab,tools,gui
-  xml:
-    path: "{{ dotlocalshare_path }}/../state/syncthing/config.xml"
-    xpath: /configuration
-    input_type: xml
-    add_children: "{{ lookup('template', 'syncthing_folders.yaml.j2') | from_yaml }}"
-    pretty_print: true
+  ansible.builtin.uri:
+    url: "{{ syncthing_api }}/noauth/health"
+  register: syncthing_health
+  until: syncthing_health.status == 200
+  retries: 15
+  delay: 2
 
-- name: Syncthing | Add devices to configuration
+- name: Syncthing | Read the current configuration
   tags: software,homelab,tools,gui
-  xml:
-    path: "{{ dotlocalshare_path }}/../state/syncthing/config.xml"
-    xpath: /configuration
-    input_type: xml
-    add_children: "{{ lookup('template', 'syncthing_devices.yaml.j2') | from_yaml }}"
-    pretty_print: true
+  ansible.builtin.uri:
+    url: "{{ syncthing_api }}/config"
+    headers: "{{ syncthing_headers }}"
+  register: syncthing_current
 
-- name: Syncthing | Update options
+# A device or folder is written when it's missing or a declared field differs:
+# PUT creates it, PATCH updates only the declared fields.
+- name: Syncthing | Apply devices
   tags: software,homelab,tools,gui
-  xml:
-    path: "{{ dotlocalshare_path }}/../state/syncthing/config.xml"
-    xpath: "/configuration/options/{{ item.key }}"
-    value: "{{ item.value | string }}"
-    pretty_print: true
-  loop: "{{ syncthing_data.options | dict2items }}"
+  ansible.builtin.uri:
+    url: "{{ syncthing_api }}/config/devices/{{ item.id }}"
+    method: "{{ 'PATCH' if current else 'PUT' }}"
+    headers: "{{ syncthing_headers }}"
+    body_format: json
+    body: "{{ desired }}"
+  loop: "{{ syncthing_data.devices }}"
   loop_control:
-    label: "{{ item.key }}"
+    label: "{{ item.name }}"
+  vars:
+    current: "{{ syncthing_current.json.devices | selectattr('deviceID', 'equalto', item.id) | first | default({}) }}"
+    desired:
+      deviceID: "{{ item.id }}"
+      name: "{{ item.name }}"
+      compression: "{{ item.compression }}"
+      introducer: "{{ item.introducer }}"
+      autoAcceptFolders: "{{ item.autoAcceptFolders }}"
+      addresses: ["{{ item.address }}"]
+      paused: "{{ item.paused }}"
+  when: not current or desired.keys() | map('extract', current) | list != desired.values() | list
+  changed_when: true
 
-- name: Syncthing | Start Syncthing
+# Declared devices are added to each folder's device list; others stay.
+- name: Syncthing | Apply folders
   tags: software,homelab,tools,gui
-  systemd:
-    name: syncthing
-    state: started
-    scope: user
+  ansible.builtin.uri:
+    url: "{{ syncthing_api }}/config/folders/{{ item.id }}"
+    method: "{{ 'PATCH' if current else 'PUT' }}"
+    headers: "{{ syncthing_headers }}"
+    body_format: json
+    body: "{{ desired | combine({'devices': (current.devices | default([])) + (missing_devices | map('community.general.dict_kv', 'deviceID') | list)}) }}"
+  loop: "{{ syncthing_data.folders }}"
+  loop_control:
+    label: "{{ item.label }}"
+  vars:
+    current: "{{ syncthing_current.json.folders | selectattr('id', 'equalto', item.id) | first | default({}) }}"
+    desired:
+      id: "{{ item.id }}"
+      label: "{{ item.label }}"
+      path: "{{ item.path }}"
+      type: "{{ item.type }}"
+      paused: "{{ item.paused | default(false) }}"
+    missing_devices: "{{ syncthing_data.devices | map(attribute='id') | difference(current.devices | default([]) | map(attribute='deviceID')) }}"
+  when: not current or missing_devices or desired.keys() | map('extract', current) | list != desired.values() | list
+  changed_when: true
+
+- name: Syncthing | Apply options
+  tags: software,homelab,tools,gui
+  ansible.builtin.uri:
+    url: "{{ syncthing_api }}/config/options"
+    method: PATCH
+    headers: "{{ syncthing_headers }}"
+    body_format: json
+    body: "{{ syncthing_data.options }}"
+  when: syncthing_data.options.keys() | map('extract', syncthing_current.json.options) | list != syncthing_data.options.values() | list
+  changed_when: true
