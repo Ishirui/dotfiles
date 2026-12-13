@@ -22,11 +22,13 @@ Checklist for provisioning a fresh CachyOS install with this repo. Hostnames are
    rbw unlock
    scripts/device-key.sh <host> | install -Dm600 /dev/stdin ~/.config/sops/age/keys.txt
    ```
-5. Install the Ansible collections and take a baseline snapshot to roll back to:
+5. Install the Ansible collections and take baseline snapshots of root and home:
    ```sh
    ansible-galaxy collection install -r requirements.yml
    sudo snapper create --description "pre-ansible-baseline"
+   sudo btrfs subvolume snapshot -r /home /home/pre-ansible
    ```
+   The root snapshot can be booted from the Limine menu; the home one is a read-only copy to compare against or copy files back from. Neither undoes the subvolumes the playbook creates, so for a truly clean slate, reinstall.
 6. Run the playbook:
    ```sh
    ansible-playbook local.yml --limit <host> --connection local --ask-become-pass
@@ -38,7 +40,7 @@ Checklist for provisioning a fresh CachyOS install with this repo. Hostnames are
    - cuboid: pair Moonlight in Sunshine's web UI.
    - Check Japanese input (`Meta+Space`).
 
-If something breaks at the system level, boot the last good snapshot from the Limine menu (never plain `snapper rollback` on CachyOS).
+If something breaks at the system level, boot the last good snapshot from the Limine menu and make it permanent with Btrfs Assistant (never plain `snapper rollback` on CachyOS). Root has snapper snapshots (every pacman transaction, plus a timeline); `@home` and `@projects` get hourly btrbk snapshots in `@hsnapshots`.
 
 ## VMs (dev-vm, gui-vm)
 
