@@ -1,8 +1,7 @@
 # LenovoLegionLinux: the kernel module ships as lenovolegionlinux-dkms-git,
 # which pulls in the tooling package (legion_cli / legion_gui / legiond) — all
 # declared in machines/vertex.toml. DKMS rebuilds the module on every kernel
-# update, so kernel headers must be installed alongside the CachyOS kernels
-# (the installer's default when dkms is in use).
+# update, against the kernel headers also declared there.
 #
 # legiond switches fan presets per power profile and AC/battery state. The
 # companion units follow upstream's enable line (extra/service/legiond in

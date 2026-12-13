@@ -1,13 +1,13 @@
 # Packages only the laptop wants.
 #
 # The NVIDIA entries mirror what chwd autoconfigures at install time, so
-# metapac manages the distro's own choice rather than fighting it; reconcile
-# the names against `chwd --list-installed` after the first install.
+# metapac manages the distro's own choice rather than fighting it. The kernel
+# modules themselves are left to chwd: it installs a prebuilt
+# linux-cachyos*-nvidia-open per kernel, which conflicts with nvidia-open-dkms.
 # The fan-control/daemon side is handled by roles/laptop (legiond, PAM, TLP).
 arch = { packages = [
     # NVIDIA Optimus / PRIME offload. Offload itself needs zero configuration
     # on CachyOS; prime-run and the switcheroo D-Bus API are the entry points.
-    "nvidia-open-dkms",
     "nvidia-utils",            # Includes nvidia-powerd (Dynamic Boost), enabled by roles/laptop
     "lib32-nvidia-utils",
     "nvidia-settings",
@@ -21,6 +21,8 @@ arch = { packages = [
     # the kernel module on every kernel update, so kernel headers must be
     # installed alongside the CachyOS kernels.
     "lenovolegionlinux-dkms-git",
+    "linux-cachyos-headers",   # DKMS builds the Legion module against each kernel
+    "linux-cachyos-lts-headers",
     "lm_sensors",
     # Power
     "tlp",

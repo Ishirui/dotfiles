@@ -378,7 +378,7 @@ owned by the laptop Ansible role.
 
 | Tool | Purpose |
 |---|---|
-| nvidia-open-dkms | RTX 4060 Max-Q driver — the flavor chwd autoconfigures |
+| NVIDIA open modules | RTX 4060 Max-Q driver — prebuilt per kernel by chwd (linux-cachyos*-nvidia-open), not declared |
 | nvidia-utils / lib32 | Driver userspace |
 | nvidia-settings | Driver settings GUI |
 | nvidia-prime | `prime-run` wrapper for PRIME render offload |

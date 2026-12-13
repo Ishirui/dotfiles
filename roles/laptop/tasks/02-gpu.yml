@@ -9,8 +9,8 @@
 #     post-install if suspend/resume is actually broken.
 # Verify after the first boot instead of preemptively overriding.
 #
-# Packages: machines/vertex.toml (nvidia-open-dkms, nvidia-prime,
-# switcheroo-control, ...).
+# Packages: machines/vertex.toml (nvidia-utils, nvidia-prime,
+# switcheroo-control, ...); chwd installs the prebuilt kernel modules.
 
 # Dynamic Boost on RTX laptops: shifts the power budget between CPU and dGPU
 # under load. Not part of the distro's default setup, hence owned here. Drop
