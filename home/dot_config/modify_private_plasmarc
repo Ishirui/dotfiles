@@ -2,8 +2,8 @@
 source auto
 
 # Pass-through style: everything else Plasma stores in plasmarc is kept
-# as-is; only the desktop theme name is enforced. (A blanket ignore also
-# disables the .src.ini, so the declared value is set here.)
+# as-is; only the desktop theme is enforced, as Plasma's default (no name).
+# (A blanket ignore also disables the .src.ini.)
 ignore regex ".*" ".*"
 
-set "Theme" "name" "Lavender-Solid-Plasma" separator="="
+remove "Theme" "name"
