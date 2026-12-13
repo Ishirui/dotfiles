@@ -45,8 +45,8 @@ A group doubles as a role: `gaming`, `dev-tools` and `browsers` are both the cat
 
 | Row | Machine |
 |---|---|
-| `Cuboid` | Desktop — every group, plus `workstation` and `machines/cuboid` for the fan-control hardware |
-| `Vertex` | Laptop — every group, plus `workstation` and `machines/vertex` for the Optimus/Legion/TLP/fingerprint stack |
+| `cuboid` | Desktop — every group, plus `workstation` and `machines/cuboid` for the fan-control hardware |
+| `vertex` | Laptop — every group, plus `workstation` and `machines/vertex` for the Optimus/Legion/TLP/fingerprint stack |
 | `COMP-…` | Work Mac — the usual CLI tools and the editors only |
 | `dev-vm` | A headless dev box (cloud instance, Incus VM): the CLI toolkit — provisioned through the `dev_vm` inventory group (`base` role only) |
 | `gui-vm` | A remote workstation: everything except the physical-only groups and hardware rows — provisioned through the `gui_vm` inventory group (`base` + `workstation`) |

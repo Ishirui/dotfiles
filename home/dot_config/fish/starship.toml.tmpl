@@ -188,9 +188,9 @@ description = "host glyph chip on lavender bg"
 when = 'true'
 command = """
 case "$(hostname -s)" in
-  Tesseract)        printf '\U000F048B' ;;
-  Cuboid)           printf '\U000F02F4' ;;
-  Vertex)           printf '\U000F0322' ;;
+  tesseract)        printf '\U000F048B' ;;
+  cuboid)           printf '\U000F02F4' ;;
+  vertex)           printf '\U000F0322' ;;
   COMP-DL7Q42TMVM)  printf '\U000F0035' ;;
   vm-*)             printf '' ;;
   *)                hostname -s ;;

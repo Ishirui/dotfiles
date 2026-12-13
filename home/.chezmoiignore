@@ -3,7 +3,7 @@
 
 {{- /* Vertex-only targets: the TLP config belongs to the laptop (the laptop
        role symlinks /etc/tlp.conf at it). */ -}}
-{{ if ne .chezmoi.hostname "Vertex" }}
+{{ if ne .chezmoi.hostname "vertex" }}
 .config/tlp
 {{ end -}}
 

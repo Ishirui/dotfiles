@@ -118,9 +118,9 @@ render_one() {
   local hlbl
   case "$hn" in
     COMP-DL7Q42TMVM) hlbl='mac    ' ;;
-    Tesseract)       hlbl='nas    ' ;;
-    Cuboid)          hlbl='desktop' ;;
-    Vertex)          hlbl='laptop ' ;;
+    tesseract)       hlbl='nas    ' ;;
+    cuboid)          hlbl='desktop' ;;
+    vertex)          hlbl='laptop ' ;;
     vm-foo)          hlbl='vm     ' ;;
     random-box)      hlbl='unknown' ;;
     *)               hlbl=$hn      ;;
@@ -156,9 +156,9 @@ render_one() {
 resolve_host() {
   case "$1" in
     mac|"")  echo COMP-DL7Q42TMVM ;;
-    nas)     echo Tesseract ;;
-    desktop) echo Cuboid ;;
-    laptop)  echo Vertex ;;
+    nas)     echo tesseract ;;
+    desktop) echo cuboid ;;
+    laptop)  echo vertex ;;
     vm)      echo vm-foo ;;
     unknown) echo random-box ;;
     *)       echo "$1" ;;
@@ -201,7 +201,7 @@ render_live_hosts() {
   printf '\n\033[1;38;5;245m▆▆ live host configs\033[0m  '
   printf '(themes rendered by chezmoi from home/)\n'
   local hn mocked
-  for hn in Tesseract Cuboid Vertex COMP-DL7Q42TMVM default; do
+  for hn in tesseract cuboid vertex COMP-DL7Q42TMVM default; do
     mocked="$WORK/showcase-$hn.toml"
     # chezmoi has no hostname override, so render the template with the
     # hostname lookup replaced by a literal.

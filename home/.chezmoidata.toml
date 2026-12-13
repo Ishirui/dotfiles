@@ -40,8 +40,8 @@ lavender = '#b7bdf8'
 "orchid"        = { host = 'green',    dir = 'teal',     f1 = 'mauve',     f2 = 'lavender', git = 'sky' }
 
 [starship.hosts]
-"Tesseract"       = 'iris'          # NAS - cool blues into pink
-"Cuboid"          = 'twilight-bloom' # gaming rig - cool gradient ending in teal/sky
-"Vertex"          = 'rosé'          # personal laptop - pinks
+"tesseract"       = 'iris'          # NAS - cool blues into pink
+"cuboid"          = 'twilight-bloom' # gaming rig - cool gradient ending in teal/sky
+"vertex"          = 'rosé'          # personal laptop - pinks
 "COMP-DL7Q42TMVM" = 'twilight'      # work mac - spacey
 "default"         = 'rosé'          # fallback for vm-* and unknown hosts

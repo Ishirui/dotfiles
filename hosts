@@ -1,13 +1,13 @@
 [desktop]
-Cuboid.veyrenc.com
+cuboid.veyrenc.com
 
 [laptop]
-Vertex
+vertex
 
 # The physical machines: base + physical + workstation apply to these.
 [workstation]
-Cuboid.veyrenc.com
-Vertex
+cuboid.veyrenc.com
+vertex
 
 # Throwaway VMs (Incus, cloud, anywhere). Empty by default: add entries ad hoc,
 # e.g. via an extra -i inventory file, and set the VM's OS hostname to the
