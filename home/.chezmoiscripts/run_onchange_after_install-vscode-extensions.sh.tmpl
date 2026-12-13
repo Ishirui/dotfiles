@@ -51,14 +51,23 @@ extensions=(
     yzhang.markdown-all-in-one
 )
 
-installed=$(code --list-extensions | tr '[:upper:]' '[:lower:]')
-failed=()
+log="${XDG_CACHE_HOME:-$HOME/.cache}/vscode-extensions-install.log"
+mkdir -p "$(dirname "$log")"
+: > "$log"
+
+installed=$(code --list-extensions 2>>"$log" | tr '[:upper:]' '[:lower:]')
+added=() failed=()
 for ext in "${extensions[@]}"; do
     grep -qx "${ext,,}" <<<"$installed" && continue
-    code --install-extension "$ext" --force || failed+=("$ext")
+    if code --install-extension "$ext" --force >>"$log" 2>&1; then
+        added+=("$ext")
+    else
+        failed+=("$ext")
+    fi
 done
+(( ${#added[@]} )) && echo "VS Code: installed ${added[*]}"
 if (( ${#failed[@]} )); then
-    echo "Failed to install: ${failed[*]}" >&2
+    echo "VS Code: failed to install ${failed[*]} (details in $log)" >&2
     exit 1
 fi
 {{ end -}}
