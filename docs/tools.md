@@ -391,8 +391,8 @@ owned by the laptop Ansible role.
 | lm_sensors | Sensor readings (the LLL module exposes fans/temps through it) |
 | TLP | Power management; config chezmoi-managed, symlinked from `/etc/tlp.conf` |
 | powertop | Power diagnostics |
-| fprintd + Goodix TOD | Fingerprint reader driver (PAM integration owned by the laptop role) |
-| pam-fprint-grosshack | PAM wrapper so a failed scan falls back to the password prompt |
+| fprintd + Goodix TOD | Driver for the Goodix 27c6:550a reader (libfprint-tod + Lenovo's libfprint-2-tod1-goodix-v2) |
+| pam-fprint-grosshack | Lets sudo accept the password or a fingerprint at the same prompt |
 | fwupd | Lenovo BIOS/firmware updates via LVFS |
 | bluez-obex | Bluetooth file receive (receiving is still buggy — TODO) |
 
