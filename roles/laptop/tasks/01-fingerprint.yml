@@ -58,25 +58,23 @@
     insertbefore: BOF
     state: present
 
-# Polkit, per the notes' pattern for graphical prompts: password first, then
-# fingerprint — pressing Enter on a blank field proceeds to the scan.
-- name: Auth | Fingerprint | Polkit prompts take the password first
+# polkit ships its PAM file in /usr/lib/pam.d; one in /etc replaces it whole.
+# Password first: submitting it empty moves on to the fingerprint.
+- name: Auth | Fingerprint | Polkit prompts accept the password or a fingerprint
   tags: auth,fingerprint
   become: yes
-  ansible.builtin.lineinfile:
-    path: /etc/pam.d/polkit-1
-    line: "auth sufficient pam_unix.so try_first_pass likeauth nullok"
-    insertbefore: BOF
-    state: present
-
-- name: Auth | Fingerprint | Polkit prompts accept the fingerprint
-  tags: auth,fingerprint
-  become: yes
-  ansible.builtin.lineinfile:
-    path: /etc/pam.d/polkit-1
-    line: "auth sufficient pam_fprintd.so"
-    insertafter: '^auth +sufficient +pam_unix\.so'
-    state: present
+  ansible.builtin.copy:
+    dest: /etc/pam.d/polkit-1
+    mode: "0644"
+    content: |
+      #%PAM-1.0
+      # Managed by Ansible (roles/laptop/tasks/01-fingerprint.yml).
+      auth       sufficient   pam_unix.so try_first_pass
+      auth       sufficient   pam_fprintd.so
+      auth       include      system-auth
+      account    include      system-auth
+      password   include      system-auth
+      session    include      system-auth
 
 # The greeter. plasma-login-manager is provisioned by the CachyOS installer
 # (the repo deliberately does not manage it), so guard on its PAM file rather
