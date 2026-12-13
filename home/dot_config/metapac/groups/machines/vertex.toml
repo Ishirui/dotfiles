@@ -30,7 +30,7 @@ arch = { packages = [
     # Fingerprint (Goodix TOD driver + the PAM fallback module)
     "fprintd",
     "libfprint-tod",
-    "libfprint-2-tod1-goodix",
+    "libfprint-2-tod1-goodix-v2",
     "pam-fprint-grosshack",
     # Laptop extras
     "fwupd",                   # Lenovo BIOS/firmware via LVFS
