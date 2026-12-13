@@ -31,19 +31,16 @@
 
 - become: yes
   block:
-    - name: System | BTRFS | Backup | Activate timeline backups for root subvolume
+    # CachyOS ships the root config with the timeline off.
+    - name: System | BTRFS | Backup | Configure root timeline snapshots
       tags: system,btrfs,backup
-      replace:
+      lineinfile:
         path: /etc/snapper/configs/root
-        regexp: '"TIMELINE_CREATE="no"'
-        replace: '"TIMELINE_CREATE="yes"'
-
-    - name: System | BTRFS | Backup | Keep two weeks of weekly timeline snapshots
-      tags: system,btrfs,backup
-      replace:
-        path: /etc/snapper/configs/root
-        regexp: 'TIMELINE_LIMIT_WEEKLY="0"'
-        replace: 'TIMELINE_LIMIT_WEEKLY="2"'
+        regexp: "^{{ item.key }}="
+        line: '{{ item.key }}="{{ item.value }}"'
+      loop:
+        - { key: TIMELINE_CREATE, value: "yes" }
+        - { key: TIMELINE_LIMIT_WEEKLY, value: "2" }
 
     - name: System | BTRFS | Backup | Create @snapshots subvolume
       tags: system,btrfs,backup
