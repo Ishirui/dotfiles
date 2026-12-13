@@ -290,7 +290,6 @@ Firefox is actively uninstalled — see `roles/base/vars/packages.yml`.
 |---|---|
 | r2modman | Thunderstore mod manager |
 | Modrinth App | Minecraft mod manager |
-| Vortex | Nexus mod manager |
 | CKAN | Kerbal Space Program mod manager |
 | PDX-Unlimiter | Paradox savegame editor |
 | Ludusavi | Game save backup/restore |
