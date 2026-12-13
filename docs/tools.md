@@ -383,7 +383,7 @@ owned by the laptop Ansible role.
 | nvidia-settings | Driver settings GUI |
 | nvidia-prime | `prime-run` wrapper for PRIME render offload |
 | switcheroo-control | D-Bus API behind Plasma's "run on dGPU" checkbox |
-| nvidia-powerd | Dynamic Boost between CPU and dGPU; service enabled by the laptop role |
+| nvidia-powerd | Dynamic Boost between CPU and dGPU; ships with nvidia-utils, service enabled by the laptop role |
 | mesa-utils | `glxinfo`/`eglinfo` to verify offload |
 | nvtop | TUI GPU monitor (both GPUs) |
 | amdgpu_top | iGPU monitor |

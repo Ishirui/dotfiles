@@ -8,12 +8,11 @@ arch = { packages = [
     # NVIDIA Optimus / PRIME offload. Offload itself needs zero configuration
     # on CachyOS; prime-run and the switcheroo D-Bus API are the entry points.
     "nvidia-open-dkms",
-    "nvidia-utils",
+    "nvidia-utils",            # Includes nvidia-powerd (Dynamic Boost), enabled by roles/laptop
     "lib32-nvidia-utils",
     "nvidia-settings",
     "nvidia-prime",            # prime-run wrapper — CachyOS wiki recommendation
     "switcheroo-control",      # Plasma "run on dGPU" checkbox; chwd enables it
-    "nvidia-powerd",           # Dynamic Boost; service enabled by roles/laptop
     "mesa-utils",              # glxinfo/eglinfo to verify PRIME offload
     "nvtop",                   # TUI monitor for both GPUs
     "amdgpu_top",              # iGPU monitor

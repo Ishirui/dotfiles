@@ -4,8 +4,7 @@
 
 arch = { packages = [
     "syncthing",
-    "syncthingtray-qt6",
-    "syncthingctl-bin",             # CLI controller
+    "syncthingtray",                # Tray icon, plus the syncthingctl CLI
     "syncthing-resolve-conflicts",
     "localsend-bin",                # Local network file transfers
     "qbittorrent",
