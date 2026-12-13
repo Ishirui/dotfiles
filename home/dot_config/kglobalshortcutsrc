@@ -378,8 +378,29 @@ toggle_cheatsheet=Meta+Alt+/,Meta+Alt+/,Open Shortcut Cheatsheet
 toggle_layout_lock=none,Meta+Ctrl+L,Toggle Layout Lock
 toggle_window_float=Meta+F,Meta+F,Toggle Window Floating
 
+[services][chromium.desktop]
+_launch=Meta+Shift+B
+
+[services][com.microsoft.VSCode.desktop]
+_launch=Meta+Shift+Z
+
+[services][dev.zed.Zed.desktop]
+_launch=Meta+Z
+
+[services][feishin.desktop]
+_launch=Meta+M
+
 [services][net.local.toggle_hdr.sh.desktop]
 _launch=Meta+Alt+H
+
+[services][obsidian.desktop]
+_launch=Meta+Shift+N
+
+[services][org.kde.dolphin.desktop]
+_launch=Meta+E
+
+[services][org.kde.kate.desktop]
+_launch=Meta+N
 
 [services][org.kde.konsole.desktop]
 _launch=Meta+T
@@ -402,12 +423,21 @@ RecordRegion=none
 RecordScreen=none
 RecordWindow=none
 
+[services][org.moonfin.linux.desktop]
+_launch=Meta+Shift+M
+
+[services][steam.desktop]
+_launch=Meta+S
+
 [services][systemsettings.desktop]
 _launch=\tTools
 
 [services][vicinae.desktop]
 _launch=none
 toggle=Alt+Space
+
+[services][zen.desktop]
+_launch=Meta+B
 
 [yakuake]
 _k_friendly_name=Yakuake
