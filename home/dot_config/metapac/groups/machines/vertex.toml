@@ -21,6 +21,7 @@ arch = { packages = [
     # the kernel module on every kernel update, so kernel headers must be
     # installed alongside the CachyOS kernels.
     "lenovolegionlinux-dkms-git",
+    "acpid",                   # legiond.service Requires= it (AC events)
     "linux-cachyos-headers",   # DKMS builds the Legion module against each kernel
     "linux-cachyos-lts-headers",
     "lm_sensors",
