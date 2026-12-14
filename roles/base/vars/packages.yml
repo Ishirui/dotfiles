@@ -5,3 +5,4 @@
 # system-wide sweep. Anything that has to be actively uninstalled belongs here.
 removed_packages:
   - firefox # Shipped by CachyOS; zen and chromium cover the need
+  - devtoys-bin # Too buggy to keep

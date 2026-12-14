@@ -3,5 +3,4 @@
 arch = { packages = [
     "meld",         # Diff/merge
     "bruno-bin",    # API client, Postman alternative
-    "devtoys-bin",  # Offline developer utilities toolbox
 ] }
