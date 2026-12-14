@@ -6,9 +6,14 @@ title=Picture-in-Picture
 titlematch=1
 wmclassmatch=1
 
+[22e77560-0428-413e-a6a0-06a52235a96f]
+Description=Keep Yakuake on all virtual desktops
+desktopsrule=2
+wmclass=yakuake
+wmclassmatch=2
+
 [General]
-count=2
-rules=2f7f4d73-9048-45b3-87fc-feec50e23eaa,b2b2f29c-b977-4f5e-86c2-5453a057391c
+Order=2f7f4d73-9048-45b3-87fc-feec50e23eaa,b2b2f29c-b977-4f5e-86c2-5453a057391c,22e77560-0428-413e-a6a0-06a52235a96f
 
 [b2b2f29c-b977-4f5e-86c2-5453a057391c]
 Description=Remove minimum geometry size
