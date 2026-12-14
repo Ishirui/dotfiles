@@ -1,0 +1,2 @@
+# driveb is a member of the multi-device root btrfs pool; udisks must not treat it as a separate filesystem.
+SUBSYSTEM=="block", ENV{DM_NAME}=="driveb", ENV{UDISKS_IGNORE}="1"

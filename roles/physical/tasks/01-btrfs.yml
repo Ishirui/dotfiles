@@ -85,3 +85,23 @@
         enabled: true
         state: "{{ 'restarted' if btrbk_override.changed else 'started' }}"
         daemon_reload: "{{ btrbk_override.changed }}"
+
+    - name: System | BTRFS | Ignore secondary LUKS mapper in udisks
+      tags: system,btrfs
+      copy:
+        src: 90-udisks-ignore-driveb.rules
+        dest: /etc/udev/rules.d/90-udisks-ignore-driveb.rules
+        mode: "0644"
+      register: udisks_ignore_driveb_rule
+
+    - name: System | BTRFS | Reload udev rules for udisks ignore rule
+      tags: system,btrfs
+      command: udevadm control --reload-rules
+      changed_when: false
+      when: udisks_ignore_driveb_rule.changed
+
+    - name: System | BTRFS | Re-apply udev rules to device-mapper devices
+      tags: system,btrfs
+      command: udevadm trigger --action=change --subsystem-match=block --sysname-match=dm-*
+      changed_when: false
+      when: udisks_ignore_driveb_rule.changed
