@@ -1,0 +1,39 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+# Seeds the active Zen profile with the managed preferences and mod files.
+# Creates a profile headlessly on a fresh machine so the files are there for
+# the first launch.
+
+# hash: {{ include "../roles/workstation/files/zen/user.js" | sha256sum }}
+# hash: {{ include "../roles/workstation/files/zen/zen-themes.json" | sha256sum }}
+# hash: {{ include "../roles/workstation/files/zen/zen-themes.css" | sha256sum }}
+
+set -eu
+
+zen_bin=$(command -v zen-bin 2>/dev/null || true)
+[ -n "$zen_bin" ] || [ -x /opt/zen-browser-bin/zen-bin ] || exit 0
+[ -n "$zen_bin" ] || zen_bin=/opt/zen-browser-bin/zen-bin
+
+profiles="$HOME/.config/zen/profiles.ini"
+if [ ! -f "$profiles" ]; then
+    tmp=$(mktemp "${TMPDIR:-/tmp}/zen-profile-init-XXXXXX.png")
+    timeout 60 "$zen_bin" --headless --screenshot "$tmp" about:blank >/dev/null 2>&1 || true
+    rm -f "$tmp"
+fi
+[ -f "$profiles" ] || exit 0
+
+rel=$(awk -F= '
+    /^\[Install/ { in_install = 1; next }
+    /^\[/ { in_install = 0 }
+    in_install && $1 == "Default" { print $2; exit }
+' "$profiles")
+[ -n "$rel" ] || exit 0
+
+profile="$HOME/.config/zen/$rel"
+[ -d "$profile" ] || exit 0
+
+src="{{ .chezmoi.sourceDir }}/../roles/workstation/files/zen"
+install -Dm644 "$src/user.js" "$profile/user.js"
+install -Dm644 "$src/zen-themes.json" "$profile/zen-themes.json"
+install -Dm644 "$src/zen-themes.css" "$profile/chrome/zen-themes.css"
+{{ end -}}

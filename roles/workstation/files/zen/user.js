@@ -1,0 +1,26 @@
+// Preferences enforced by the dotfiles repo for the Zen profile.
+user_pref("browser.theme.toolbar-theme", 0);
+user_pref("extensions.activeThemeID", "default-theme@mozilla.org");
+user_pref("sidebar.visibility", "hide-on-close");
+user_pref("sidebar.main.tools", "{446900e4-71c2-419f-a6a7-df9c091e268b},{b9db16a4-6edc-47ec-a1f4-b86292ed211d}");
+user_pref("sidebar.installed.extensions", "{446900e4-71c2-419f-a6a7-df9c091e268b},{b9db16a4-6edc-47ec-a1f4-b86292ed211d}");
+user_pref("zen.view.use-single-toolbar", false);
+user_pref("zen.view.compact.enable-at-startup", false);
+user_pref("zen.tabs.select-recently-used-on-close", false);
+user_pref("zen.pinned-tab-manager.restore-pinned-tabs-to-pinned-url", true);
+user_pref("zen.workspaces.separate-essentials", false);
+user_pref("zen.library.media.enabled", true);
+user_pref("zen.developer-mode.unlocked", true);
+user_pref("zen.developer-mode.show-callout", false);
+user_pref("browser.download.useDownloadDir", false);
+user_pref("browser.search.suggest.enabled", true);
+user_pref("browser.search.suggest.enabled.private", true);
+user_pref("browser.translations.neverTranslateLanguages", "fr");
+user_pref("dom.forms.autocomplete.formautofill", true);
+user_pref("network.dns.disablePrefetch", true);
+user_pref("network.http.speculative-parallel-limit", 0);
+user_pref("network.prefetch-next", false);
+user_pref("privacy.clearOnShutdown_v2.formdata", true);
+user_pref("signon.autofillForms", false);
+user_pref("signon.generation.enabled", false);
+user_pref("signon.management.page.breach-alerts.enabled", false);
