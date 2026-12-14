@@ -79,7 +79,8 @@
             }
         },
         "Effects": {
-            "NavigationOsd": false
+            "NavigationOsd": false,
+            "OsdOnDesktopSwitch": false
         },
         "Enabled": false
     },
@@ -140,5 +141,5 @@
     "Windows": {
         "TintStrength": 0.83
     },
-    "_version": 7
+    "_version": 11
 }
