@@ -1,0 +1,15 @@
+Host Svalbard
+    Hostname 172.16.100.32
+    User root
+
+Host smith-01
+    HostName 172.16.100.81
+    User ubuntu
+
+Host smith-02
+    HostName 172.16.100.82
+    User ubuntu
+
+Host smith-03
+    HostName 172.16.100.83
+    User ubuntu
