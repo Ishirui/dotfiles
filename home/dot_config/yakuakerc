@@ -1,4 +1,6 @@
 [Appearance]
+Skin=yakuake-breeze_perfect_dark
+SkinInstalledWithKns=true
 Translucency=true
 
 [Dialogs]
