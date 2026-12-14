@@ -10,7 +10,7 @@
 arch = { packages = [
     "git",
     "lazygit",      # TUI for git
-    "opencode-bin", # Terminal AI coding agent
+    "opencode",     # Terminal AI coding agent
     "chezmoi",
     "metapac",
     "terraform",
