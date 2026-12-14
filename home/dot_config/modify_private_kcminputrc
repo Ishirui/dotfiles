@@ -15,3 +15,5 @@ set "Libinput][1133][16511][Logitech G502" "PointerAcceleration" "0.0" separator
 set "Libinput][1133][16511][Logitech G502" "PointerAccelerationProfile" "1" separator="="
 set "Libinput][1133][16511][Logitech G502" "ScrollFactor" "1" separator="="
 set "Libinput][1133][16511][Logitech G502" "ScrollMethod" "0" separator="="
+
+set "Libinput][10182][480][GXTP5100:00 27C6:01E0 Touchpad" "NaturalScroll" "true" separator="="
