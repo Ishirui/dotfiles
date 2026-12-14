@@ -1,9 +1,15 @@
 #!/usr/bin/env chezmoi_modify_manager
 source auto
 
-# Derived from the active colour scheme — rewritten on every theme switch,
-# so the hash is Plasma's, not ours.
-ignore "General" "ColorSchemeHash"
+# Plasma rewrites the colour scheme, icons, widget style, fonts and the active
+# global theme here. Keep all of it and enforce only the shortcut overrides in
+# kdeglobals.src.ini.
+ignore section regex "ColorEffects:.*"
+ignore section regex "Colors:.*"
+ignore regex "General" "ColorScheme.*"
+ignore section "KDE"
+ignore section "Icons"
+ignore section "WM"
 
 # Dialog geometry and file-dialog view state.
 ignore section "KFileDialog Settings"

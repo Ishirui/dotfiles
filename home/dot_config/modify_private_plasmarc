@@ -1,9 +1,7 @@
 #!/usr/bin/env chezmoi_modify_manager
 source auto
 
-# Pass-through style: everything else Plasma stores in plasmarc is kept
-# as-is; only the desktop theme is enforced, as Plasma's default (no name).
-# (A blanket ignore also disables the .src.ini.)
+# Pass-through style: Plasma owns the desktop theme name here; the global
+# theme is applied by the chezmoi script instead. (A blanket ignore also
+# disables the .src.ini.)
 ignore regex ".*" ".*"
-
-remove "Theme" "name"

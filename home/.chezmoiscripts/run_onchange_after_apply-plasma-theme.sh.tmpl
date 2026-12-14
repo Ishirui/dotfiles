@@ -1,0 +1,17 @@
+#!/bin/sh
+# Applies the KDE global theme declared in this repo. The theme writes the
+# colour, icon, decoration and Plasma-style state that the pass-through modify
+# scripts keep; on a fresh machine this makes sure a coherent theme is active.
+# hash: {{ include "dot_config/modify_private_kdeglobals" | sha256sum }}
+# hash: {{ include "dot_config/modify_private_plasmarc" | sha256sum }}
+# hash: {{ include "dot_config/private_kwinrc.src.ini" | sha256sum }}
+
+set -eu
+
+command -v plasma-apply-lookandfeel >/dev/null 2>&1 || exit 0
+[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] || exit 0
+
+current=$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage 2>/dev/null || true)
+[ "$current" = "org.kde.breezedark.desktop" ] && exit 0
+
+plasma-apply-lookandfeel --apply org.kde.breezedark.desktop
