@@ -11,6 +11,7 @@ arch = { packages = [
     "prismlauncher",                # Minecraft launcher
     # Re-declared from the metapackages above to mark them explicit
     "wine-cachyos-opt",
+    "wine-mono",                    # Wine's .NET Framework replacement
     "winetricks",
     "proton-ge-custom-bin",
     "gamescope",
