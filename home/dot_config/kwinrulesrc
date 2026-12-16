@@ -1,3 +1,9 @@
+[22e77560-0428-413e-a6a0-06a52235a96f]
+Description=Keep Yakuake on all virtual desktops
+desktopsrule=2
+wmclass=yakuake
+wmclassmatch=2
+
 [2f7f4d73-9048-45b3-87fc-feec50e23eaa]
 Description=Window settings for Picture-in-Picture
 above=true
@@ -6,16 +12,23 @@ title=Picture-in-Picture
 titlematch=1
 wmclassmatch=1
 
-[22e77560-0428-413e-a6a0-06a52235a96f]
-Description=Keep Yakuake on all virtual desktops
-desktopsrule=2
-wmclass=yakuake
-wmclassmatch=2
-
 [General]
-Order=2f7f4d73-9048-45b3-87fc-feec50e23eaa,b2b2f29c-b977-4f5e-86c2-5453a057391c,22e77560-0428-413e-a6a0-06a52235a96f
+Order=2f7f4d73-9048-45b3-87fc-feec50e23eaa,b2b2f29c-b977-4f5e-86c2-5453a057391c,22e77560-0428-413e-a6a0-06a52235a96f,ca26dd4a-33aa-4e4a-9827-2412c0a48756
 
 [b2b2f29c-b977-4f5e-86c2-5453a057391c]
 Description=Remove minimum geometry size
 minsizerule=2
 types=1
+
+[ca26dd4a-33aa-4e4a-9827-2412c0a48756]
+Description=Keep Yakuake on top
+above=true
+aboverule=2
+skippager=true
+skippagerrule=3
+skipswitcher=true
+skipswitcherrule=3
+skiptaskbar=true
+skiptaskbarrule=3
+wmclass=yakuake
+wmclassmatch=2
